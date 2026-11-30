@@ -1,6 +1,6 @@
 # Figma 모션 계획 — PS → P[ ]S → POST [ ] STANDARD → 단어 사이클
 
-> 상태: **구현 완료 (단어 6개 레이어 추가 대기)** — 사용자 단어 레이어 직접 생성 / 단어 사이클 약 1분 후 전체 반복
+> 상태: **구현 완료 (단어 8개 전체 적용)** — 사용자 단어 레이어 직접 생성 / 단어 사이클 약 1분 후 전체 반복
 > 대상 파일: `RSxYvSzDyjyCmbsvO2VlBr` / 결과물: **새 페이지 "POST STANDARD 모션"** 안에 16:9 프레임 1장
 
 ---
@@ -92,7 +92,7 @@ applyManualKeyframeTrack({ type:'PROPERTY', name:'OPACITY' }, { keyframes: [
 
 - [x] 1. 새 페이지/프레임 생성, 레이어 복제·배치(clip 조각 포함) → 정지 화면 스크린샷 확인
 - [x] 2. ①~⑥ 인트로 키프레임 + TextStagger → 렌더로 확인
-- [~] 3. ⑦ 단어 사이클 레이아웃 계산 + 키프레임 → 렌더로 확인
+- [x] 3. ⑦ 단어 사이클 레이아웃 계산 + 키프레임 → 렌더로 확인
 - [x] 4. 최종 렌더 프레임 검증, 계획서 업데이트·커밋
 
 ---
@@ -119,5 +119,15 @@ applyManualKeyframeTrack({ type:'PROPERTY', name:'OPACITY' }, { keyframes: [
 - 타이핑은 글자가 순간 등장하기보다 왼쪽부터 빠르게 페이드되는 형태로 렌더됨
 
 ### 남은 작업
-- [ ] 사용자가 프레임 안에 `COMPANION, AGENT, COMFORT, SECRETARY, PHYSICAL AI, CLOTHES` 텍스트 레이어 추가 → 단어 사이클 스크립트 재실행 (단어 폭 자동 측정, 순서: AI → COMPANION → AGENT → HUMAN SCALE → COMFORT → SECRETARY → PHYSICAL AI → CLOTHES)
+- [x] ~~사용자가 프레임 안에 `COMPANION, AGENT, COMFORT, SECRETARY, PHYSICAL AI, CLOTHES` 텍스트 레이어 추가 → 단어 사이클 스크립트 재실행 (단어 폭 자동 측정, 순서: AI → COMPANION → AGENT → HUMAN SCALE → COMFORT → SECRETARY → PHYSICAL AI → CLOTHES)
   - 재실행 시 주의: TextStagger는 `props.delay: 2.45`, 단어 팝 스케일은 1.12 로 적용할 것
+
+## 7. 나머지 단어 6개 생성 (사용자 위임)
+- 파일 전체 검색 결과 neurimbo Gothic의 F·Y는 없고, G는 소문자(gripon)만 존재
+- 방법: HUMAN SCALE·POST·STANDARD·AI 텍스트의 글자 외곽선(벡터)을 글자 단위로 분리해 단어로 조립 → 같은 폰트 형태 유지
+  - 글자 간격: 원본 단어들에서 측정한 글자별 좌우 여백(직선 획 4.4px / 사선·곡선 -1~2.4px), 단어 사이 공백 21.6px
+  - F = 획 두께(9.8px)·E 폭 기준으로 생성, G = C + 가로/세로 바, Y = 사선 2개 + 기둥 (모두 neurimbo 획 두께·글자 높이에 맞춤)
+- 생성 레이어(벡터, 글자 편집 불가): COMPANION 2475:74, AGENT 2475:76, COMFORT 2475:78, SECRETARY 2475:80, PHYSICAL AI 2475:82, CLOTHES 2475:84
+- 단어 사이클 8개로 재적용: AI → COMPANION → AGENT → HUMAN SCALE → COMFORT → SECRETARY → PHYSICAL AI → CLOTHES (0.4초 간격, 약 1분)
+- 렌더 검증: 8개 단어 모두 괄호 안에 겹침 없이 표시됨
+- 참고: 벡터 단어는 양옆 6px 여백이 포함돼 괄호 안쪽 간격이 텍스트 단어(48px)보다 약간 넓은 54px
