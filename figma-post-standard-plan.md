@@ -131,3 +131,9 @@ applyManualKeyframeTrack({ type:'PROPERTY', name:'OPACITY' }, { keyframes: [
 - 단어 사이클 8개로 재적용: AI → COMPANION → AGENT → HUMAN SCALE → COMFORT → SECRETARY → PHYSICAL AI → CLOTHES (0.4초 간격, 약 1분)
 - 렌더 검증: 8개 단어 모두 괄호 안에 겹침 없이 표시됨
 - 참고: 벡터 단어는 양옆 6px 여백이 포함돼 괄호 안쪽 간격이 텍스트 단어(48px)보다 약간 넓은 54px
+
+## 8. 단어 교체 깜빡임 제거
+- 원인: 이전 단어를 끈 뒤 0.09초 후 새 단어를 켜는 빈 구간 + 등장 시 가로 1.12배 팝
+- 조치: 8개 단어의 SCALE_X 트랙 삭제, OPACITY를 빈 구간 없이 즉시 교체(HOLD)로 재작성
+  - 더 짧은 단어로 바뀔 때: 괄호 이동 시작과 동시에 교체 / 더 긴 단어로 바뀔 때: 괄호가 벌어진 뒤(0.1초) 교체 → 글자와 괄호 겹침 없음
+- 검증: 30fps 렌더 7초 구간의 프레임별 글자 픽셀 수에 빈 프레임(단어 없음) 없음, 교체 프레임 육안 확인
