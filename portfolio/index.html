@@ -69,7 +69,8 @@
   .close::before, .close::after, .folio-close::before, .folio-close::after { content: ''; position: absolute; left: 25%; right: 25%; top: 50%; height: 1.5px; background: #fff; }
   .close::before, .folio-close::before { transform: rotate(45deg); } .close::after, .folio-close::after { transform: rotate(-45deg); }
   /* sits under the card, outside the frame */
-  .hint { position: fixed; left: 50%; top: calc(50% + var(--card-h) / 2 + clamp(10px, 2vh, 20px)); transform: translateX(-50%); z-index: 5; font-size: 12px;
+  .panel { position: relative; }
+  .hint { position: absolute; left: 50%; top: calc(100% + clamp(10px, 2vh, 20px)); white-space: nowrap; transform: translateX(-50%); z-index: 5; font-size: 12px;
     color: rgba(0,0,0,.55); letter-spacing: .02em; opacity: 0; transition: opacity .4s ease .3s; pointer-events: none; }
   body.is-project .hint { opacity: 1; }
   body.is-folio .hint { opacity: 0; transition-delay: 0s; }
@@ -88,7 +89,7 @@
   .fs-close:hover { background: rgba(0,0,0,.12); }
   .fs-close::before, .fs-close::after { content: ''; position: absolute; left: 30%; right: 30%; top: 50%; height: 1.5px; background: #111; }
   .fs-close::before { transform: rotate(45deg); } .fs-close::after { transform: rotate(-45deg); }
-  body.fs-open .hint { top: auto; bottom: 1.2vh; z-index: 16; }
+  .fs-overlay .hint { top: auto; bottom: 1.2vh; z-index: 16; }  /* follows the card into full screen */
   body.is-project .fs-overlay.open .fs-close, body.is-about .fs-overlay.open .fs-close { opacity: 0; pointer-events: none; transition-delay: 0s; }
 
   @media (max-width: 640px) { :root { --card-h: calc((100vw - 32px) * 9 / 16); --gap: 16px; } }
@@ -165,6 +166,7 @@
           <div class="proj" id="proj"><img alt=""></div>
           <button class="close" id="close" aria-label="기기 화면으로 돌아가기"></button>
         </div>
+        <div class="hint" id="hint">CLICK TO VIEW</div>  <!-- centred under the card -->
       </section>
 
       <!-- page 2: about (Figma Slide 16:9 - 490) -->
@@ -242,7 +244,6 @@
     </div>
   </div>
   <div class="fs-overlay" id="fsOverlay" aria-hidden="true"><button class="fs-close" id="fsClose" aria-label="전체화면 닫기"></button></div>
-  <div class="hint" id="hint">CLICK TO VIEW</div>
   <div class="folio" id="folio" role="dialog" aria-label="포트폴리오"></div>
   <button class="folio-close" id="folioClose" aria-label="기기 화면으로 돌아가기"></button>
 
@@ -374,6 +375,7 @@
   // ---------- click a page's blank space -> the card grows to fill the window (FLIP)
   const fsOverlay = document.getElementById('fsOverlay'), fsClose = document.getElementById('fsClose');
   let fs = null;
+  const hintEl = document.getElementById('hint');
   function flip(el, from, to) {
     el.style.transformOrigin = '0 0';
     el.style.transform = `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})`;
@@ -390,6 +392,7 @@
     fs = { card: c, ph };
     fsOverlay.style.setProperty('--ar', (first.width / first.height).toFixed(5));
     fsOverlay.insertBefore(c, fsClose);
+    if (c.id === 'works') fsOverlay.appendChild(hintEl);
     fsOverlay.classList.add('active', 'open'); fsOverlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('fs-open');
     flip(c, first, c.getBoundingClientRect());
@@ -405,6 +408,7 @@
     setTimeout(() => {
       f.card.style.transition = ''; f.card.style.transform = ''; f.card.style.transformOrigin = '';
       f.ph.replaceWith(f.card);
+      if (f.card.id === 'works') f.card.after(hintEl);
       fsOverlay.classList.remove('active'); fsOverlay.setAttribute('aria-hidden', 'true');
       fs = null;
     }, reduce ? 0 : 570);
