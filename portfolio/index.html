@@ -74,6 +74,8 @@
     color: rgba(0,0,0,.55); letter-spacing: .02em; opacity: 0; transition: opacity .4s ease .3s; pointer-events: none; }
   body.is-project .hint { opacity: 1; }
   body.is-folio .hint { opacity: 0; transition-delay: 0s; }
+  .hint-about { opacity: 1; }                       /* under the About card until its page is opened */
+  body.is-about .hint-about { opacity: 0; transition-delay: 0s; }
 
   /* click the page's blank space -> the card grows to fill the window; X / Esc / scrolling puts it back */
   .track .card { cursor: zoom-in; }
@@ -239,6 +241,7 @@
   </div>
   <button class="about-close" id="aboutClose" aria-label="About 닫기"></button>
         </div>
+        <div class="hint hint-about" id="hintAbout">SCROLL DOWN</div>
       </section>
 
     </div>
@@ -277,7 +280,8 @@
   });
   let maxX = 0, offsets = [], current = 0;
   function measure() {
-    maxX = Math.max(0, track.scrollWidth - innerWidth);
+    const last = panels[panels.length - 1];                                  // stop with the About card centred on screen
+    maxX = Math.max(0, Math.min(track.scrollWidth - innerWidth, last.offsetLeft + last.offsetWidth / 2 - innerWidth / 2));
     scroller.style.height = (maxX + innerHeight) + 'px';
     offsets = panels.map(p => Math.min(maxX, Math.max(0, p.offsetLeft + p.offsetWidth / 2 - innerWidth / 2)));
   }
@@ -375,7 +379,6 @@
   // ---------- click a page's blank space -> the card grows to fill the window (FLIP)
   const fsOverlay = document.getElementById('fsOverlay'), fsClose = document.getElementById('fsClose');
   let fs = null;
-  const hintEl = document.getElementById('hint');
   function flip(el, from, to) {
     el.style.transformOrigin = '0 0';
     el.style.transform = `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})`;
@@ -389,10 +392,10 @@
     const first = c.getBoundingClientRect(), ph = document.createElement('div');
     ph.style.cssText = `width:${first.width}px;height:${first.height}px;flex:none`;
     c.before(ph);
-    fs = { card: c, ph };
+    fs = { card: c, ph, hint: c.parentElement.querySelector('.hint') };
     fsOverlay.style.setProperty('--ar', (first.width / first.height).toFixed(5));
     fsOverlay.insertBefore(c, fsClose);
-    if (c.id === 'works') fsOverlay.appendChild(hintEl);
+    if (fs.hint) fsOverlay.appendChild(fs.hint);                           // its hint text follows it
     fsOverlay.classList.add('active', 'open'); fsOverlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('fs-open');
     flip(c, first, c.getBoundingClientRect());
@@ -408,7 +411,7 @@
     setTimeout(() => {
       f.card.style.transition = ''; f.card.style.transform = ''; f.card.style.transformOrigin = '';
       f.ph.replaceWith(f.card);
-      if (f.card.id === 'works') f.card.after(hintEl);
+      if (f.hint) f.card.after(f.hint);
       fsOverlay.classList.remove('active'); fsOverlay.setAttribute('aria-hidden', 'true');
       fs = null;
     }, reduce ? 0 : 570);
