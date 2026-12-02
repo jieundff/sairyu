@@ -118,7 +118,7 @@
 
     </div>
   </div>
-  <div class="hint" id="hint">CLICK OR SCROLL ↓</div>
+  <div class="hint" id="hint">CLICK TO VIEW</div>
   <div class="folio" id="folio" role="dialog" aria-label="포트폴리오"></div>
   <button class="folio-close" id="folioClose" aria-label="기기 화면으로 돌아가기"></button>
 
@@ -216,7 +216,7 @@
   document.getElementById('close').addEventListener('click', closeProject);
   document.getElementById('folioClose').addEventListener('click', closeProject);
   card.addEventListener('wheel', e => {
-    if (state === 'project') { e.preventDefault(); if (e.deltaY > 4) openFolio(); } // scroll down on the page -> portfolio
+    if (state === 'project') e.preventDefault();                           // portfolio opens on click only; wheel does nothing here
   }, { passive: false });
   folio.addEventListener('wheel', e => {                                    // scroll up past the top -> back to the page
     if (state === 'folio' && folio.scrollTop <= 0 && e.deltaY < -4) {
