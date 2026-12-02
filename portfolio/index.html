@@ -419,7 +419,7 @@
   let aboutOpen = false, abStep = 0, abPos = AB_STAR[0].slice(), abAnim = 0, abLock = 0, abLastWheel = 0, endSince = 0;
   function atAboutEnd() {                                                   // the About page has settled at the end of the track
     const last = offsets[offsets.length - 1];
-    const end = offsets.length && scrollY >= last - 2 && Math.abs(current - last) < 2;
+    const end = offsets.length && scrollY >= last - 2 && Math.abs(current - Math.min(maxX, scrollY)) < 2; // page may rest past the About centre
     if (!end) { endSince = 0; return false; }
     if (!endSince) endSince = performance.now();
     return performance.now() - endSince > 250;
