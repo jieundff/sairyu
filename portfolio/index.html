@@ -51,12 +51,17 @@
     transform: translateY(100%); transition: transform .8s cubic-bezier(.65,0,.25,1); scrollbar-width: none; }
   .folio::-webkit-scrollbar { display: none; }
   body.is-folio .folio { transform: none; }
-  .folio img { display: block; width: 100%; aspect-ratio: 16 / 9; background: #f1f1f1; }
+  .folio { --u: calc(100vw / 1870); display: grid; grid-template-columns: calc(663.7 * var(--u)) calc(1144 * var(--u)); align-items: start; }
+  /* detail page (Figma 500 / 496 / 497 / 498 / 499): info stays on the left, portfolio pages scroll on the right */
+  .folio .info { position: sticky; top: 0; }
+  .folio .info img { display: block; width: calc(660 * var(--u)); }
+  .folio .slides { display: flex; flex-direction: column; gap: calc(54 * var(--u)); padding-block: calc(114 * var(--u)); }
+  .folio .slides img { display: block; width: 100%; aspect-ratio: 16 / 9; background: #cecece; }
+  .folio .slides .ph { height: calc(660 * var(--u)); background: #cecece; }
   .folio-close { position: fixed; top: clamp(16px, 3vh, 32px); right: clamp(16px, 2vw, 36px); z-index: 21; width: 44px; height: 44px;
     border-radius: 50%; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
   body.is-folio .folio-close { opacity: 1; pointer-events: auto; transition-delay: .4s; }
-  .folio .soon { display: grid; place-items: center; height: 100vh; font-size: max(14px, 1.4vw); color: #888; letter-spacing: -0.02em; }
-  .close { position: absolute; top: 2.2cqh; right: 1.4cqw; z-index: 6; width: 2.4cqw; height: 2.4cqw; min-width: 28px; min-height: 28px;
+    .close { position: absolute; top: 2.2cqh; right: 1.4cqw; z-index: 6; width: 2.4cqw; height: 2.4cqw; min-width: 28px; min-height: 28px;
     border-radius: 50%; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
   .card.is-project .close, .card.is-folio .close { opacity: 1; pointer-events: auto; }
   .close::before, .close::after, .folio-close::before, .folio-close::after { content: ''; position: absolute; left: 25%; right: 25%; top: 50%; height: 1.5px; background: #fff; }
@@ -124,12 +129,12 @@
 
 <script>
 (() => {
-  const V = '?v=1202';
+  const V = '?v=1204';
   // project pages (Figma 488 / 487 / 483 / 478 / 489) and the portfolio pages that follow them
   const PROJECTS = {
     lundi:  { page: 'v2/lundi.webp',  name: 'Lundi',  pages: [] },
     gripon: { page: 'v2/gripon.webp', name: 'Gripon', pages: [] },
-    resona: { page: 'v2/resona.webp', name: 'Resona', pages: ['02','03','04','05','06','07','08','09'].map(n => `v2/resona-${n}.webp`) },
+    resona: { page: 'v2/resona.webp', name: 'Resona', pages: [1,2,3,4,5,6,7,8,9].map(n => `v2/resona-p${n}.webp`) },
     zzazan: { page: 'v2/zzazan.webp', name: 'Zza-zan', pages: [] },
     post:   { page: 'v2/post.webp',   name: 'Post Standard', pages: [] },
   };
@@ -185,8 +190,9 @@
   function openProject(key) {
     const p = PROJECTS[key]; if (!p || state !== 'gallery') return;
     projImg.src = p.page + V; projImg.alt = p.name;
-    folio.innerHTML = (p.pages.length ? p.pages.map((s, n) => `<img src="${s + V}" alt="${p.name} ${n + 2}" loading="lazy">`).join('')
-                        : `<div class="soon">${p.name} 포트폴리오 준비 중</div>`);
+    folio.innerHTML = `<div class="info"><img src="v2/info-${key}.webp${V}" alt="${p.name} 프로젝트 정보"></div><div class="slides">`
+      + (p.pages.length ? p.pages.map((s, n) => `<img src="${s + V}" alt="${p.name} ${n + 1}"${n > 1 ? ' loading="lazy"' : ''}>`).join('')
+                        : '<div class="ph"></div><div class="ph"></div>') + '</div>';
     folio.scrollTop = 0;
     state = 'project';
     glow(key);                                                              // outline glows first, then the page fades in
