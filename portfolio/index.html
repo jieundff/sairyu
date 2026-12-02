@@ -126,7 +126,11 @@
   .ab-t26 { font-size: 25.87px; letter-spacing: -1.55px; line-height: 1.049; white-space: nowrap; }
   .ab-t13 { font-size: 12.94px; letter-spacing: -.39px; line-height: 1.049; white-space: nowrap; }
   .ab-bar { height: 16.2px; background: #e9e9e9; border-radius: 27px; }
-  .ab-bar i { display: block; height: 100%; border-radius: 27px; }
+  .ab-bar i { display: block; height: 100%; border-radius: 27px; width: 16.2px; transition: width 1.3s cubic-bezier(.65,0,.25,1) calc(.55s + var(--d)); }
+  .ab-knob { transform: translateX(var(--dx)); transition: transform 1.3s cubic-bezier(.65,0,.25,1) calc(.55s + var(--d)); }
+  /* Skills: bars fill and the dots slide from the left once the section is in view */
+  body.ab-skills .ab-bar i { width: var(--w); }
+  body.ab-skills .ab-knob { transform: none; }
   .about-close { position: absolute; top: 2.2cqh; right: 1.4cqw; z-index: 8; width: 2.4cqw; height: 2.4cqw; min-width: 28px; min-height: 28px;
     border-radius: 50%; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
   body.is-about .about-close { opacity: 1; pointer-events: auto; transition-delay: .4s; }
@@ -200,24 +204,24 @@
 <p class="ab-sub" style="left:91.0px;top:1356.8px">디지털 인터페이스와 제품의 형태, 사용자의 행동이 연결되는 디자인에 대한 관심이 있는</p>
 <p class="ab-t30" style="left:674.5px;top:3513.7px">Skills</p>
 <p class="ab-t26" style="left:674.5px;top:3589.6px">Figma</p>
-<div class="ab-bar" style="left:674.5px;top:3626.4px;width:543.9px"><i style="width:457.9px;background:#a259ff"></i></div>
-<img class="ab-abs" src="v2/about/e5.svg" alt="" style="left:1115.7px;top:3621.7px;width:26.3px;height:26.3px">
+<div class="ab-bar" style="left:674.5px;top:3626.4px;width:543.9px"><i style="--d:0.00s;--w:457.9px;background:#a259ff"></i></div>
+<img class="ab-abs ab-knob" src="v2/about/e5.svg" alt="" style="--d:0.00s;--dx:-446.3px;left:1115.7px;top:3621.7px;width:26.3px;height:26.3px">
 <p class="ab-t13" style="left:674.5px;top:3655.4px">UX/UI 디자인 전반에 활용합니다. 사용자 리서치 결과를 바탕으로 정보 구조와 사용자 흐름을 설계하고,<br>와이어프레임·프로토타입·최종 UI 디자인 및 인터랙션 구현, 사용성 테스트를 진행할 수 있습니다.</p>
 <p class="ab-t26" style="left:674.5px;top:3722.7px">Rhino</p>
-<div class="ab-bar" style="left:674.5px;top:3760.3px;width:543.9px"><i style="width:357.7px;background:#333"></i></div>
-<img class="ab-abs" src="v2/about/e4.svg" alt="" style="left:1014.0px;top:3754.8px;width:26.3px;height:26.3px">
+<div class="ab-bar" style="left:674.5px;top:3760.3px;width:543.9px"><i style="--d:0.08s;--w:357.7px;background:#333"></i></div>
+<img class="ab-abs ab-knob" src="v2/about/e4.svg" alt="" style="--d:0.08s;--dx:-344.6px;left:1014.0px;top:3754.8px;width:26.3px;height:26.3px">
 <p class="ab-t13" style="left:674.5px;top:3789.2px">산업디자인 제품의 형태와 구조를 3D 모델링하는 데 활용합니다. 제품의 비례와 디테일을 구체화하고,<br>다양한 시점에서 형태를 검토하며 디자인 콘셉트를 입체적인 결과물로 구현할 수 있습니다.</p>
 <p class="ab-t26" style="left:674.5px;top:3854.2px">Claude</p>
-<div class="ab-bar" style="left:674.5px;top:3893.4px;width:543.9px"><i style="width:391.1px;background:#da7757"></i></div>
-<img class="ab-abs" src="v2/about/e3.svg" alt="" style="left:1047.7px;top:3887.9px;width:26.3px;height:26.3px">
+<div class="ab-bar" style="left:674.5px;top:3893.4px;width:543.9px"><i style="--d:0.16s;--w:391.1px;background:#da7757"></i></div>
+<img class="ab-abs ab-knob" src="v2/about/e3.svg" alt="" style="--d:0.16s;--dx:-378.3px;left:1047.7px;top:3887.9px;width:26.3px;height:26.3px">
 <p class="ab-t13" style="left:674.5px;top:3922.3px">Figma MCP를 활용해 Claude에서 UI 디자인을 직접 생성·수정합니다. 화면 목적과 구조, 레퍼런스를<br>바탕으로 초기 시안을 제작하고, 정보 위계와 디자인 일관성, 가독성 및 사용성을 고려해 반복적으로 개선합니다.</p>
 <p class="ab-t26" style="left:674.5px;top:3992.0px">Photoshop</p>
-<div class="ab-bar" style="left:674.5px;top:4026.5px;width:543.9px"><i style="width:486.5px;background:#30a8ff"></i></div>
-<img class="ab-abs" src="v2/about/e2.svg" alt="" style="left:1142.2px;top:4021.0px;width:26.3px;height:26.3px">
+<div class="ab-bar" style="left:674.5px;top:4026.5px;width:543.9px"><i style="--d:0.24s;--w:486.5px;background:#30a8ff"></i></div>
+<img class="ab-abs ab-knob" src="v2/about/e2.svg" alt="" style="--d:0.24s;--dx:-472.8px;left:1142.2px;top:4021.0px;width:26.3px;height:26.3px">
 <p class="ab-t13" style="left:674.5px;top:4055.4px">제품 및 브랜드 비주얼 제작에 활용합니다. 이미지 보정, 합성, 배경 및 색상 조정, 목업 제작 등을 통해<br>제품 렌더링과 이미지의 완성도를 높일 수 있습니다.</p>
 <p class="ab-t26" style="left:674.5px;top:4131.4px">Illustrator</p>
-<div class="ab-bar" style="left:674.5px;top:4165.0px;width:543.9px"><i style="width:391.1px;background:#ff9a00"></i></div>
-<img class="ab-abs" src="v2/about/e1.svg" alt="" style="left:1047.7px;top:4159.5px;width:26.3px;height:26.3px">
+<div class="ab-bar" style="left:674.5px;top:4165.0px;width:543.9px"><i style="--d:0.32s;--w:391.1px;background:#ff9a00"></i></div>
+<img class="ab-abs ab-knob" src="v2/about/e1.svg" alt="" style="--d:0.32s;--dx:-378.3px;left:1047.7px;top:4159.5px;width:26.3px;height:26.3px">
 <p class="ab-t13" style="left:674.5px;top:4194.0px">벡터 기반의 그래픽 디자인과 시각 자료 제작에 활용합니다. 브랜드 로고, 아이콘, 인포그래픽, 다이어그램<br>및 제품 도식화 등을 제작하고, 디자인 요소를 체계적으로 정리할 수 있습니다.</p>
 </div>
 <div class="ab-stage ab-head" id="abHead">
@@ -444,6 +448,7 @@
     abFixed.style.transform = `translate3d(0, ${y(pin)}px, 0) scale(${sc})`;  // Profile scrolls in with the first section, then stays put
     abHead.style.transform = `scale(${sc})`;
     document.body.classList.toggle('ab-light', abStep > 0);
+    document.body.classList.toggle('ab-skills', abStep === 5);
   }
   function abLabels() {
     const cur = Math.max(0, Math.min(abStep - 1, 3));
