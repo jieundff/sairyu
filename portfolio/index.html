@@ -99,6 +99,7 @@
   .ab-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 4330px; transform-origin: 0 0; color: #000;
     font-family: Inter, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; transition: transform .9s cubic-bezier(.65,0,.25,1); }
   .ab-stage > * { position: absolute; margin: 0; }
+  .ab-fixed { height: 0; transition: none; }
   .ab-stage p { margin: 0; }
   .ab-abs { display: block; max-width: none; }
   .ab-t30 { font-size: 30px; letter-spacing: -1.8px; line-height: 1.049; white-space: nowrap; }
@@ -194,18 +195,6 @@
 <img class="ab-abs ab-rowstar" src="v2/about/star10.svg" alt="" style="left:1621.0px;top:3075.7px;width:28.3px;height:29.6px">
 <div class="ab-row" style="left:1666.2px;top:3077.9px"><p>국민대학교<br>공업디자인학과</p><p class="d">2025.02</p></div>
 <img class="ab-abs ab-star" id="abStar" src="v2/about/star6.svg" alt="" style="width:28.3px;height:29.6px">
-<p class="ab-t30" style="left:105.0px;top:1529.0px">Profile</p>
-<div class="ab-photo" style="left:105.0px;top:1592.4px;width:288.5px;height:351.2px"></div>
-<p class="ab-t22" style="left:105.0px;top:1970.6px">About</p>
-<div class="ab-t22 ab-kv" style="left:105.0px;top:2017.5px;width:399.7px"><p>Name<br>Birth<br>Phone<br>Contact</p><p class="v">SEO JIEUN<br>2003.04.16<br>010-8682-8541<br>seojieun030416@naver.com</p></div>
-<p class="ab-t30" style="left:105.0px;top:2590.6px">Profile</p>
-<div class="ab-photo" style="left:105.0px;top:2647.8px;width:288.5px;height:351.2px"></div>
-<p class="ab-t22" style="left:105.0px;top:3025.9px">About</p>
-<div class="ab-t22 ab-kv" style="left:105.0px;top:3073.7px;width:399.7px"><p>Name<br>Birth<br>Phone<br>Contact</p><p class="v">SEO JIEUN<br>2003.04.16<br>010-8682-8541<br>seojieun030416@naver.com</p></div>
-<p class="ab-t30" style="left:105.0px;top:3640.5px">Profile</p>
-<div class="ab-photo" style="left:105.0px;top:3698.4px;width:288.5px;height:351.2px"></div>
-<p class="ab-t22" style="left:105.0px;top:4076.6px">About</p>
-<div class="ab-t22 ab-kv" style="left:105.0px;top:4123.5px;width:399.7px"><p>Name<br>Birth<br>Phone<br>Contact</p><p class="v">SEO JIEUN<br>2003.04.16<br>010-8682-8541<br>seojieun030416@naver.com</p></div>
 <p class="ab-title" style="left:91.0px;top:1237.0px">Turning Discoveries into Experiences.</p>
 <p class="ab-sub" style="left:91.0px;top:1356.8px">디지털 인터페이스와 제품의 형태, 사용자의 행동이 연결되는 디자인에 대한 관심이 있는</p>
 <p class="ab-t30" style="left:674.5px;top:3513.7px">Skills</p>
@@ -229,6 +218,12 @@
 <div class="ab-bar" style="left:674.5px;top:4165.0px;width:543.9px"><i style="width:391.1px;background:#ff9a00"></i></div>
 <img class="ab-abs" src="v2/about/e1.svg" alt="" style="left:1047.7px;top:4159.5px;width:26.3px;height:26.3px">
 <p class="ab-t13" style="left:674.5px;top:4194.0px">벡터 기반의 그래픽 디자인과 시각 자료 제작에 활용합니다. 브랜드 로고, 아이콘, 인포그래픽, 다이어그램<br>및 제품 도식화 등을 제작하고, 디자인 요소를 체계적으로 정리할 수 있습니다.</p>
+</div>
+<div class="ab-stage ab-fixed" id="abFixed">
+<p class="ab-t30" style="left:105.0px;top:1529.0px">Profile</p>
+<div class="ab-photo" style="left:105.0px;top:1592.4px;width:288.5px;height:351.2px"></div>
+<p class="ab-t22" style="left:105.0px;top:1970.6px">About</p>
+<div class="ab-t22 ab-kv" style="left:105.0px;top:2017.5px;width:399.7px"><p>Name<br>Birth<br>Phone<br>Contact</p><p class="v">SEO JIEUN<br>2003.04.16<br>010-8682-8541<br>seojieun030416@naver.com</p></div>
 </div>
   </div>
   <button class="about-close" id="aboutClose" aria-label="About 닫기"></button>
@@ -408,7 +403,7 @@
 
   // ---------- About detail (Figma 491): each scroll moves one step
   //  0 2019.03 -> 1 2022.02 -> 2 2023.03 (next section) -> 3 2025.02 (star turns white) -> 4 Skills
-  const aboutView = document.getElementById('aboutView'), abStage = document.getElementById('abStage');
+  const aboutView = document.getElementById('aboutView'), abStage = document.getElementById('abStage'), abFixed = document.getElementById('abFixed');
   const abStar = document.getElementById('abStar'), abDone = document.getElementById('abPathDone'), abTodo = document.getElementById('abPathTodo');
   const abLabs = [...aboutView.querySelectorAll('.ab-lab')];
   const AB_CAM = [1157.2, 1157.2, 2209.6, 2209.6, 3265.2], AB_SEC = 1055.5;
@@ -434,6 +429,7 @@
   function abCamera() {
     const sc = innerWidth / 1920, off = Math.max(0, (innerHeight - AB_SEC * sc) / 2);
     abStage.style.transform = `translate3d(0, ${off - AB_CAM[abStep] * sc}px, 0) scale(${sc})`;
+    abFixed.style.transform = `translate3d(0, ${off - AB_CAM[0] * sc}px, 0) scale(${sc})`;  // Profile stays put while the right side moves
   }
   function abLabels() {
     const cur = Math.min(abStep, 3);
