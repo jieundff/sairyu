@@ -58,6 +58,15 @@
   .folio .slides { display: flex; flex-direction: column; gap: calc(54 * var(--u)); padding-block: calc(114 * var(--u)); }
   .folio .slides img { display: block; width: 100%; aspect-ratio: 16 / 9; background: #cecece; }
   .folio .slides .ph { height: calc(660 * var(--u)); background: #cecece; }
+  /* click the blank space -> pages fill the screen; click again -> back to the detail layout */
+  .folio { cursor: zoom-in; }
+  .folio .slides > * { cursor: default; }
+  .folio.is-full { grid-template-columns: 0 100vw; cursor: zoom-out; }
+  .folio.is-full .info { visibility: hidden; }
+  .folio.is-full .slides { gap: 0; padding-block: 0; }
+  .folio.is-full .slides > * { cursor: zoom-out; animation: fullIn .45s ease; }
+  .folio.is-full .slides .ph { height: calc(100vw * 9 / 16); }
+  @keyframes fullIn { from { opacity: .4; } }
   .folio-close { position: fixed; top: clamp(16px, 3vh, 32px); right: clamp(16px, 2vw, 36px); z-index: 21; width: 44px; height: 44px;
     border-radius: 50%; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
   body.is-folio .folio-close { opacity: 1; pointer-events: auto; transition-delay: .4s; }
@@ -193,7 +202,7 @@
     folio.innerHTML = `<div class="info"><img src="v2/info-${key}.webp${V}" alt="${p.name} 프로젝트 정보"></div><div class="slides">`
       + (p.pages.length ? p.pages.map((s, n) => `<img src="${s + V}" alt="${p.name} ${n + 1}"${n > 1 ? ' loading="lazy"' : ''}>`).join('')
                         : '<div class="ph"></div><div class="ph"></div>') + '</div>';
-    folio.scrollTop = 0;
+    folio.scrollTop = 0; folio.classList.remove('is-full');
     state = 'project';
     glow(key);                                                              // outline glows first, then the page fades in
     clearTimeout(pending);
@@ -224,6 +233,17 @@
   card.addEventListener('wheel', e => {
     if (state === 'project') e.preventDefault();                           // portfolio opens on click only; wheel does nothing here
   }, { passive: false });
+  folio.addEventListener('click', e => {
+    const full = folio.classList.contains('is-full');
+    if (!full && e.target.closest('.slides > *')) return;                   // only the blank space expands
+    const items = [...folio.querySelectorAll('.slides > *')];               // keep the page in view at the same spot
+    const mid = innerHeight / 2;
+    const cur = items.find(el => el.getBoundingClientRect().bottom > mid) || items[0];
+    const r = cur.getBoundingClientRect(), frac = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+    folio.classList.toggle('is-full', !full);
+    const r2 = cur.getBoundingClientRect();
+    folio.scrollTop += r2.top + frac * r2.height - mid;
+  });
   folio.addEventListener('wheel', e => {                                    // scroll up past the top -> back to the page
     if (state === 'folio' && folio.scrollTop <= 0 && e.deltaY < -4) {
       e.preventDefault();
