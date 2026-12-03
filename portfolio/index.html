@@ -17,7 +17,7 @@
   :root[data-theme="dark"] { --bg: #f4f4f4; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: var(--bg); color: var(--ink); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
-  body { overflow-x: hidden; }
+  body { overflow: hidden; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
   /* top indicator: circle = current page, bar = the other */
@@ -32,9 +32,16 @@
   .stage { position: fixed; inset: 0; display: flex; align-items: center; overflow: hidden; }
   .track { display: flex; gap: var(--gap); align-items: center; will-change: transform;
     padding-inline: calc((100vw - var(--card-h) * 1870 / 1080) / 2); }
-  .card { position: relative; flex: none; height: var(--card-h); aspect-ratio: 1870 / 1080; overflow: hidden;
+  .card { position: relative; flex: none; height: var(--ch); aspect-ratio: 1870 / 1080; overflow: hidden;
     background: #fff; container-type: size; }
   .card.about { aspect-ratio: 16 / 9; }
+  /* one page at a time, as large as the window allows (no side-scroll, no margins around the card) */
+  .indicator, .scroller { display: none; }
+  .track { position: absolute; inset: 0; padding: 0; }
+  .panel { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; visibility: hidden;
+    transition: opacity .5s ease, visibility .5s; --ch: min(100vh, calc(100vw * 1080 / 1870)); }
+  .panel[data-name="About"] { --ch: min(100vh, calc(100vw * 9 / 16)); }
+  .panel.on { opacity: 1; visibility: visible; }
   .card > img.base { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
   /* clickable spots laid over the Figma exports (percent of the frame) */
@@ -69,16 +76,16 @@
   .close::before, .close::after, .folio-close::before, .folio-close::after { content: ''; position: absolute; left: 25%; right: 25%; top: 50%; height: 1.5px; background: #fff; }
   .close::before, .folio-close::before { transform: rotate(45deg); } .close::after, .folio-close::after { transform: rotate(-45deg); }
   /* sits under the card, outside the frame */
-  .panel { position: relative; }
-  .hint { position: absolute; left: 50%; top: calc(100% + clamp(10px, 2vh, 20px)); white-space: nowrap; transform: translateX(-50%); z-index: 5; font-size: 12px;
-    color: rgba(0,0,0,.55); letter-spacing: .02em; opacity: 0; transition: opacity .4s ease .3s; pointer-events: none; }
+  /* inside the page, just above the bottom line of text; difference blend keeps it readable on light and dark images */
+  .hint { position: absolute; left: 50%; bottom: calc((100vh - var(--ch)) / 2 + var(--ch) * .055); white-space: nowrap; transform: translateX(-50%); z-index: 5; font-size: 12px;
+    color: #fff; mix-blend-mode: difference; letter-spacing: .02em; opacity: 0; transition: opacity .4s ease .3s; pointer-events: none; }
   body.is-project .hint { opacity: 1; }
   body.is-folio .hint { opacity: 0; transition-delay: 0s; }
   .hint-about { opacity: 1; }                       /* under the About card until its page is opened */
   body.is-about .hint-about { opacity: 0; transition-delay: 0s; }
 
   /* click the page's blank space -> the card grows to fill the window; X / Esc / scrolling puts it back */
-  .track .card { cursor: zoom-in; }
+  .track .card { cursor: auto; }
   .fs-overlay { position: fixed; inset: 0; z-index: 15; display: grid; place-items: center; visibility: hidden; }
   .fs-overlay.active { visibility: visible; }
   .fs-overlay::before { content: ''; position: absolute; inset: 0; background: var(--bg); opacity: 0; transition: opacity .45s ease; }
@@ -269,31 +276,19 @@
     indicator.appendChild(b);
     return b;
   });
-  let maxX = 0, offsets = [], current = 0;
-  function measure() {
-    const last = panels[panels.length - 1];                                  // stop with the About card centred on screen
-    maxX = Math.max(0, Math.min(track.scrollWidth - innerWidth, last.offsetLeft + last.offsetWidth / 2 - innerWidth / 2));
-    scroller.style.height = (maxX + innerHeight) + 'px';
-    offsets = panels.map(p => Math.min(maxX, Math.max(0, p.offsetLeft + p.offsetWidth / 2 - innerWidth / 2)));
+  let page = 0, pageSince = 0;
+  panels[0].classList.add('on');
+  function measure() {}
+  function goTo(i) {                                                        // Works / About switch in place (fade)
+    if (i === page) return;
+    page = i; pageSince = performance.now();
+    panels.forEach((p, k) => p.classList.toggle('on', k === i));
+    dots.forEach((b, k) => b.classList.toggle('on', k === i));
   }
-  function goTo(i) { scrollTo({ top: offsets[i], behavior: reduce ? 'auto' : 'smooth' }); }
-  function tick() {
-    const target = Math.min(maxX, scrollY);
-    current = reduce ? target : current + (target - current) * 0.12;
-    if (Math.abs(target - current) < .1) current = target;
-    track.style.transform = `translate3d(${-current}px,0,0)`;
-    let best = 0, d = Infinity;
-    offsets.forEach((o, i) => { const k = Math.abs(o - current); if (k < d) { d = k; best = i; } });
-    dots.forEach((b, i) => b.classList.toggle('on', i === best));
-    atAboutEnd();
-    requestAnimationFrame(tick);
-  }
+  function tick() {}
   addEventListener('wheel', e => {
     if (aboutOpen) return abWheel(e);                                       // while the About detail is open every scroll steps it
-    if (state === 'gallery' && e.deltaY > 4 && atAboutEnd()) { openAbout(); e.preventDefault(); return; } // scroll past the About page
-    if (state === 'folio' || (state !== 'gallery' && card.contains(e.target))) return; // the project view / portfolio handle their own wheel
-    if (fs) { closeFs(); return; }                                          // scrolling puts a full-screen card back
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { scrollBy(0, e.deltaX); e.preventDefault(); }
+    if (state === 'gallery' && e.deltaY > 4 && atAboutEnd()) { openAbout(); e.preventDefault(); return; } // scroll down on the About page
   }, { passive: false });
   addEventListener('keydown', e => {
     if (aboutOpen) {
@@ -407,10 +402,7 @@
       fs = null;
     }, reduce ? 0 : 570);
   }
-  track.querySelectorAll('.card').forEach(c => c.addEventListener('click', e => {
-    if (fs || e.target.closest('a, button, .proj') || state !== 'gallery') return; // devices, menus and the project page keep working
-    openFs(c);
-  }));
+
   fsClose.addEventListener('click', closeFs);
 
   // ---------- About detail (Figma 491): each scroll moves one step
@@ -424,13 +416,10 @@
   const pathX = y => { const k = Math.min(PATH_X.length - 1, Math.max(0, (y - PATH_Y0) / 8)), i = Math.floor(k), f = k - i;
     return PATH_X0 + PATH_X[i] + ((PATH_X[Math.min(i + 1, PATH_X.length - 1)] - PATH_X[i]) * f); };
   let aboutOpen = false, abStep = 0, abPos = AB_STAR[0].slice(), abAnim = 0, abLock = 0, abLastWheel = 0, endSince = 0;
-  function atAboutEnd() {                                                   // the About page has settled at the end of the track
-    const last = offsets[offsets.length - 1];
-    const end = offsets.length && scrollY >= last - 2 && Math.abs(current - Math.min(maxX, scrollY)) < 2; // page may rest past the About centre
-    if (!end) { endSince = 0; return false; }
-    if (!endSince) endSince = performance.now();
-    return performance.now() - endSince > 250;
+  function atAboutEnd() {                                                   // the About page is showing and has finished fading in
+    return page === panels.length - 1 && performance.now() - pageSince > 500;
   }
+
   function abPlace(x, y, white) {
     abStar.style.transform = `translate(${x - 14.15}px, ${y - 14.8}px)`;
     abStar.style.filter = white > 0 ? `invert(${white.toFixed(3)})` : '';
