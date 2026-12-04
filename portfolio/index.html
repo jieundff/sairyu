@@ -86,7 +86,8 @@
     color: #fff; mix-blend-mode: difference; letter-spacing: .02em; opacity: 0; transition: opacity .4s ease .3s; pointer-events: none; }
   /* fades in (0.4s), stays 0.9s, then fades away (0.5s); sits below the products at the very bottom */
   body.is-project .hint { animation: hintBlink 1.8s ease .3s both; }
-  @keyframes hintBlink { 0% { opacity: 0; } 22.2% { opacity: .35; } 72.2% { opacity: .35; } 100% { opacity: 0; } }
+  @keyframes hintBlink { 0% { opacity: 0; } 22.2% { opacity: var(--hop, .35); } 72.2% { opacity: var(--hop, .35); } 100% { opacity: 0; } }
+  body.hint-dark .hint { --hop: .6; }   /* a little brighter where the page is dark at the bottom (Resona, Gripon) */
   body.is-folio .hint { opacity: 0; transition-delay: 0s; }
   .hint-about { opacity: 1; }                       /* under the About card until its page is opened */
   body.is-about .hint-about { opacity: 0; transition-delay: 0s; }
@@ -320,6 +321,7 @@
                         : '<div class="ph"></div><div class="ph"></div>') + '</div>';
     folio.scrollTop = 0;
     state = 'project'; curKey = key;
+    document.body.classList.toggle('hint-dark', key === 'resona' || key === 'gripon');
     card.querySelectorAll('.device').forEach(d => d.classList.toggle('cur', d.dataset.project === key));
     glow(key);                                                              // outline glows first, then the page fades in
     clearTimeout(pending);
