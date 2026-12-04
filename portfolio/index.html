@@ -50,6 +50,10 @@
   /* soft white glow along the product outline (hover / click) */
   .glow { position: absolute; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .35s ease; }
   .glow.on { opacity: 1; }
+  /* on a project page its own products stay live: glow on hover, click to go back */
+  .card.is-project .glow { z-index: 4; }
+  .card.is-project .device.cur { z-index: 5; }
+  .card.is-project .proj { cursor: default; }
 
   /* project page (fades in over the gallery, same spot) and the portfolio that follows it */
   .proj { position: absolute; inset: 0; z-index: 3; opacity: 0; visibility: hidden; cursor: pointer;
@@ -176,7 +180,7 @@
           <div class="proj" id="proj"><img alt=""></div>
           <button class="close" id="close" aria-label="기기 화면으로 돌아가기"></button>
         </div>
-        <div class="hint" id="hint">CLICK TO VIEW</div>  <!-- centred under the card -->
+        <div class="hint" id="hint">SCROLL DOWN</div>  <!-- centred under the card -->
       </section>
 
       <!-- page 2: about (Figma Slide 16:9 - 490) -->
@@ -302,7 +306,7 @@
   });
 
   // ---------- device -> project page -> portfolio
-  let state = 'gallery', pending = 0;
+  let state = 'gallery', pending = 0, curKey = null;
   const glows = [...card.querySelectorAll('.glow')];
   const glow = key => glows.forEach(g => g.classList.toggle('on', g.dataset.glow === key));
   function openProject(key) {
@@ -312,10 +316,11 @@
       + (p.pages.length ? p.pages.map((s, n) => `<img src="${s + V}" alt="${p.name} ${n + 1}"${n > 1 ? ' loading="lazy"' : ''}>`).join('')
                         : '<div class="ph"></div><div class="ph"></div>') + '</div>';
     folio.scrollTop = 0;
-    state = 'project';
+    state = 'project'; curKey = key;
+    card.querySelectorAll('.device').forEach(d => d.classList.toggle('cur', d.dataset.project === key));
     glow(key);                                                              // outline glows first, then the page fades in
     clearTimeout(pending);
-    pending = setTimeout(() => { card.classList.add('is-project'); document.body.classList.add('is-project'); }, reduce ? 0 : 380);
+    pending = setTimeout(() => { glow(null); card.classList.add('is-project'); document.body.classList.add('is-project'); }, reduce ? 0 : 380);
   }
   function openFolio() {
     if (state !== 'project') return;
@@ -331,16 +336,16 @@
     document.body.classList.remove('is-project', 'is-folio');
   }
   card.querySelectorAll('[data-project]').forEach(b => {
-    b.addEventListener('click', () => openProject(b.dataset.project));
-    const on = () => { if (state === 'gallery') glow(b.dataset.project); }, off = () => { if (state === 'gallery') glow(null); };
+    const live = () => state === 'gallery' || (state === 'project' && curKey === b.dataset.project);
+    b.addEventListener('click', () => { if (state === 'gallery') openProject(b.dataset.project); else if (live()) closeProject(); }); // product on its page -> back to the first page
+    const on = () => { if (live()) glow(b.dataset.project); }, off = () => { if (live()) glow(null); };
     b.addEventListener('pointerenter', on); b.addEventListener('focus', on);
     b.addEventListener('pointerleave', off); b.addEventListener('blur', off);
   });
-  projEl.addEventListener('click', openFolio);                              // click the page again -> portfolio
   document.getElementById('close').addEventListener('click', closeProject);
   document.getElementById('folioClose').addEventListener('click', closeProject);
   card.addEventListener('wheel', e => {
-    if (state === 'project') e.preventDefault();                           // portfolio opens on click only; wheel does nothing here
+    if (state === 'project') { e.preventDefault(); if (e.deltaY > 4) openFolio(); } // scroll down on the project page -> portfolio
   }, { passive: false });
   folio.addEventListener('wheel', e => {                                    // scroll up past the top -> back to the page
     if (state === 'folio' && folio.scrollTop <= 0 && e.deltaY < -4) {
@@ -491,6 +496,7 @@
   addEventListener('touchend', e => {
     if (abTouch === null) return; const dy = abTouch - e.changedTouches[0].clientY; abTouch = null;
     if (Math.abs(dy) < 40) return;
+    if (state === 'project' && dy > 0) return openFolio();                 // swipe up on a project page -> portfolio
     if (aboutOpen) { if (performance.now() > abLock) abGo(abStep + (dy > 0 ? 1 : -1)); }
   });
   document.getElementById('aboutClose').addEventListener('click', closeAbout);
