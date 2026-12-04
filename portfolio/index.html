@@ -82,9 +82,11 @@
   .close::before, .folio-close::before { transform: rotate(45deg); } .close::after, .folio-close::after { transform: rotate(-45deg); }
   /* sits under the card, outside the frame */
   /* inside the page, just above the bottom line of text; difference blend keeps it readable on light and dark images */
-  .hint { position: absolute; left: 50%; bottom: calc((100vh - var(--ch)) / 2 + var(--ch) * .055); white-space: nowrap; transform: translateX(-50%); z-index: 5; font-size: 12px;
+  .hint { position: absolute; left: 50%; bottom: calc((100vh - var(--ch)) / 2 + var(--ch) * .012); white-space: nowrap; transform: translateX(-50%); z-index: 5; font-size: 12px;
     color: #fff; mix-blend-mode: difference; letter-spacing: .02em; opacity: 0; transition: opacity .4s ease .3s; pointer-events: none; }
-  body.is-project .hint { opacity: 1; }
+  /* fades in, stays 0.5s, then fades away; sits below the products at the very bottom */
+  body.is-project .hint { animation: hintBlink 1.4s ease .3s both; }
+  @keyframes hintBlink { 0% { opacity: 0; } 30% { opacity: .35; } 66% { opacity: .35; } 100% { opacity: 0; } }
   body.is-folio .hint { opacity: 0; transition-delay: 0s; }
   .hint-about { opacity: 1; }                       /* under the About card until its page is opened */
   body.is-about .hint-about { opacity: 0; transition-delay: 0s; }
