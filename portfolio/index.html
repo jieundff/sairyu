@@ -32,15 +32,14 @@
   .stage { position: fixed; inset: 0; display: flex; align-items: center; overflow: hidden; }
   .track { display: flex; gap: var(--gap); align-items: center; will-change: transform;
     padding-inline: calc((100vw - var(--card-h) * 1870 / 1080) / 2); }
-  .card { position: relative; flex: none; height: var(--ch); aspect-ratio: 1870 / 1080; overflow: hidden;
+  .card { position: relative; flex: none; height: var(--ch); aspect-ratio: 1440 / 900; overflow: hidden;
     background: #fff; container-type: size; }
-  .card.about { aspect-ratio: 16 / 9; }
+
   /* one page at a time, as large as the window allows (no side-scroll, no margins around the card) */
   .indicator, .scroller { display: none; }
   .track { position: absolute; inset: 0; padding: 0; }
   .panel { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; visibility: hidden;
-    transition: opacity .5s ease, visibility .5s; --ch: min(100vh, calc(100vw * 1080 / 1870)); }
-  .panel[data-name="About"] { --ch: min(100vh, calc(100vw * 9 / 16)); }
+    transition: opacity .5s ease, visibility .5s; --ch: min(100vh, calc(100vw * 900 / 1440)); }
   .panel.on { opacity: 1; visibility: visible; }
   .card > img.base { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
@@ -59,7 +58,9 @@
   /* project page (fades in over the gallery, same spot) and the portfolio that follows it */
   .proj { position: absolute; inset: 0; z-index: 3; opacity: 0; visibility: hidden; cursor: pointer;
     transition: opacity .55s ease, visibility .55s; }
-  .proj img { width: 100%; height: 100%; display: block; }
+  .proj img { position: absolute; display: block; }
+  .proj img.cover { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .proj img.fit { left: -1.686%; top: 5.765%; width: 103.22%; height: 95.38%; }  /* same scale/offset as the 1440 layout */
   .card.is-project .proj, .card.is-folio .proj { opacity: 1; visibility: visible; }
   .folio { position: fixed; inset: 0; z-index: 20; overflow-y: auto; overscroll-behavior: contain; background: #fff;
     transform: translateY(100%); transition: transform .8s cubic-bezier(.65,0,.25,1); scrollbar-width: none; }
@@ -166,22 +167,22 @@
       <!-- page 1: devices (Figma Slide 16:9 - 492) -->
       <section class="panel" data-name="Works">
         <div class="card" id="works">
-          <img class="base" src="v2/gallery.webp?v=1202" alt="Resona, Zza-zan, Gripon, Lundi, Post Standard 기기 모음">
-          <a class="hot" href="#works" data-goto="0" style="left:81.66%;top:4.62%;width:4.65%;height:4.07%" aria-label="Works"></a>
-          <a class="hot" href="#about" data-goto="1" style="left:92.03%;top:4.62%;width:4.22%;height:4.07%" aria-label="About"></a>
-          <img class="glow" data-glow="zzazan" src="v2/glow-zzazan.webp?v=1203" alt="" style="left:42.594%;top:80.278%;width:10.294%;height:16.296%">
-          <img class="glow" data-glow="post" src="v2/glow-post.webp?v=1203" alt="" style="left:83.743%;top:80.093%;width:12.086%;height:16.111%">
-          <img class="glow" data-glow="lundi" src="v2/glow-lundi.webp?v=1203" alt="" style="left:86.444%;top:25.463%;width:9.198%;height:39.769%">
-          <img class="glow" data-glow="resona" src="v2/glow-resona.webp?v=1203" alt="" style="left:5.481%;top:50.509%;width:29.225%;height:49.491%">
-          <img class="glow" data-glow="gripon" src="v2/glow-gripon.webp?v=1203" alt="" style="left:69.679%;top:35.324%;width:15.267%;height:39.769%">
-          <button class="hot device" data-project="resona" style="left:5.9%;top:46.3%;width:29%;height:53.2%" aria-label="Resona 보기"></button>
-          <button class="hot device" data-project="zzazan" style="left:42.8%;top:76.4%;width:10.7%;height:20.4%" aria-label="Zza-zan 보기"></button>
-          <button class="hot device" data-project="gripon" style="left:69.5%;top:31.5%;width:9.1%;height:18.5%" aria-label="Gripon 보기"></button>
-          <button class="hot device" data-project="gripon" style="left:69.5%;top:56.9%;width:14.7%;height:17.1%" aria-label="Gripon 보기"></button>
-          <button class="hot device" data-project="lundi" style="left:87.2%;top:21.3%;width:8.6%;height:22.2%" aria-label="Lundi 보기"></button>
-          <button class="hot device" data-project="lundi" style="left:86.9%;top:46.3%;width:8.8%;height:19%" aria-label="Lundi 보기"></button>
-          <button class="hot device" data-project="post" style="left:81.6%;top:75.9%;width:17.4%;height:19.5%" aria-label="Post Standard 보기"></button>
-          <div class="proj" id="proj"><img alt=""></div>
+          <img class="base" src="v2/gallery1440.webp?v=1208" alt="Resona, Zza-zan, Gripon, Lundi, Post Standard 기기 모음">
+          <a class="hot" href="#works" data-goto="0" style="left:80.9%;top:5%;width:4.6%;height:5%" aria-label="Works"></a>
+          <a class="hot" href="#about" data-goto="1" style="left:90.9%;top:5%;width:4.3%;height:5%" aria-label="About"></a>
+          <img class="glow" data-glow="zzazan" src="v2/glow-zzazan.webp?v=1203" alt="" style="left:42.281%;top:82.336%;width:10.626%;height:15.544%">
+          <img class="glow" data-glow="post" src="v2/glow-post.webp?v=1203" alt="" style="left:84.755%;top:82.160%;width:12.475%;height:15.367%">
+          <img class="glow" data-glow="lundi" src="v2/glow-lundi.webp?v=1203" alt="" style="left:87.543%;top:30.052%;width:9.494%;height:37.933%">
+          <img class="glow" data-glow="resona" src="v2/glow-resona.webp?v=1203" alt="" style="left:3.972%;top:53.942%;width:30.166%;height:47.206%">
+          <img class="glow" data-glow="gripon" src="v2/glow-gripon.webp?v=1203" alt="" style="left:70.238%;top:39.458%;width:15.759%;height:37.933%">
+          <button class="hot device" data-project="resona" style="left:4.405%;top:49.927%;width:29.934%;height:50.744%" aria-label="Resona 보기"></button>
+          <button class="hot device" data-project="zzazan" style="left:42.493%;top:78.637%;width:11.045%;height:19.458%" aria-label="Zza-zan 보기"></button>
+          <button class="hot device" data-project="gripon" style="left:70.053%;top:35.810%;width:9.393%;height:17.646%" aria-label="Gripon 보기"></button>
+          <button class="hot device" data-project="gripon" style="left:70.053%;top:60.037%;width:15.174%;height:16.311%" aria-label="Gripon 보기"></button>
+          <button class="hot device" data-project="lundi" style="left:88.324%;top:26.081%;width:8.877%;height:21.175%" aria-label="Lundi 보기"></button>
+          <button class="hot device" data-project="lundi" style="left:88.014%;top:49.927%;width:9.083%;height:18.123%" aria-label="Lundi 보기"></button>
+          <button class="hot device" data-project="post" style="left:82.543%;top:78.160%;width:17.961%;height:18.600%" aria-label="Post Standard 보기"></button>
+          <div class="proj" id="proj"><img class="cover" alt=""><img class="fit" alt=""></div>
           <button class="close" id="close" aria-label="기기 화면으로 돌아가기"></button>
         </div>
         <div class="hint" id="hint">SCROLL DOWN</div>  <!-- centred under the card -->
@@ -190,16 +191,10 @@
       <!-- page 2: about (Figma Slide 16:9 - 490) -->
       <section class="panel" data-name="About">
         <div class="card about">
-          <img class="base" src="v2/about.webp?v=1207" alt="JIEUN.SEO — 제품의 형태와 디지털 인터페이스, 사용자의 행동이 연결되는 인터랙티브 디자인">
-          <a class="hot" href="#works" data-goto="0" style="left:79.53%;top:4.62%;width:4.53%;height:4.07%" aria-label="Works"></a>
-          <a class="hot" href="#about" data-goto="1" style="left:89.64%;top:4.62%;width:4.11%;height:4.07%" aria-label="About"></a>
-          <a class="hot" href="#works" data-goto="0" style="left:72.6%;top:37.8%;width:8.6%;height:6.8%" aria-label="Works — view all projects"></a>
-          <a class="hot" href="#lundi" data-open="lundi" style="left:1.72%;top:86.4%;width:7.5%;height:1.5%" aria-label="No.1 Lundi project"></a>
-          <a class="hot" href="#gripon" data-open="gripon" style="left:1.72%;top:88.4%;width:8.1%;height:1.5%" aria-label="No.2 Gripon project"></a>
-          <a class="hot" href="#resona" data-open="resona" style="left:17%;top:86.4%;width:8.5%;height:1.5%" aria-label="No.3 Resona project"></a>
-          <a class="hot" href="#zzazan" data-open="zzazan" style="left:17%;top:88.4%;width:7.7%;height:1.5%" aria-label="No.4 Zza-zan project"></a>
-          <a class="hot" href="#post" data-open="post" style="left:59.9%;top:86.4%;width:8.5%;height:1.5%" aria-label="No.5 Post Standard project"></a>
-  <div class="about-view" id="aboutView" role="dialog" aria-label="About">
+          <img class="base" src="v2/about1440.webp?v=1208" alt="About — 제품의 형태와 디지털 인터페이스, 사용자의 행동이 연결되는 인터랙티브 디자인">
+          <a class="hot" href="#works" data-goto="0" style="left:80.9%;top:5%;width:4.6%;height:5%" aria-label="Works"></a>
+          <a class="hot" href="#about" data-goto="1" style="left:90.9%;top:5%;width:4.3%;height:5%" aria-label="About"></a>
+<div class="about-view" id="aboutView" role="dialog" aria-label="About">
 <div class="ab-stage" id="abStage">
 <img class="ab-abs" src="v2/about/hero2.webp" alt="" style="left:0;top:0;width:1920px;height:1080px">
 <img class="ab-abs" src="v2/about/edu-bg2.webp" alt="" style="left:761.6px;top:1526.5px;width:1038.4px;height:1574.3px">
@@ -315,7 +310,7 @@
   const glow = key => glows.forEach(g => g.classList.toggle('on', g.dataset.glow === key));
   function openProject(key) {
     const p = PROJECTS[key]; if (!p || state !== 'gallery') return;
-    projImg.src = p.page + V; projImg.alt = p.name;
+    projEl.querySelectorAll('img').forEach(im => { im.src = p.page + V; }); projEl.querySelector('.fit').alt = p.name;
     folio.innerHTML = `<div class="info"><img src="v2/info-${key}.webp${V}" alt="${p.name} 프로젝트 정보"></div><div class="slides">`
       + (p.pages.length ? p.pages.map((s, n) => `<img src="${s + V}" alt="${p.name} ${n + 1}"${n > 1 ? ' loading="lazy"' : ''}>`).join('')
                         : '<div class="ph"></div><div class="ph"></div>') + '</div>';
