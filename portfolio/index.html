@@ -41,6 +41,12 @@
   .panel { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; visibility: hidden;
     transition: opacity .5s ease, visibility .5s; --ch: min(100vh, calc(100vw * 900 / 1440)); }
   .panel.on { opacity: 1; visibility: visible; }
+  /* fill the window around the page: each side continues the page's own edge colours (set from JS), with the same grain */
+  .panel { --cw: calc(var(--ch) * 1440 / 900); --bar: calc((100vh - var(--ch)) / 2 + 1px);
+    background: url(v2/grain.png) 0 0 / 128px 128px repeat,
+      var(--bgT, var(--bg)) left top / 100% var(--bar) no-repeat, var(--bgB, var(--bg)) left bottom / 100% var(--bar) no-repeat,
+      var(--bgL, var(--bg)) left top / 50.2% 100% no-repeat, var(--bgR, var(--bg)) right top / 50% 100% no-repeat;
+    background-blend-mode: overlay, normal, normal, normal, normal; }
   .card > img.base { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
   /* clickable spots laid over the Figma exports (percent of the frame) */
@@ -288,6 +294,15 @@
     dots.forEach((b, k) => b.classList.toggle('on', k === i));
   }
   function tick() {}
+  const EDGES = {"gallery":{"l":["#505554","#666b69","#7e8382","#8f9493","#a1a5a5","#b1b6b5","#c2c7c6","#cdd2d1","#d6dbda","#dfe4e3","#e8edec","#f1f6f5","#f8fdfd"],"r":["#505453","#666a69","#7e8382","#8f9493","#a1a5a4","#b1b6b5","#c2c7c6","#cdd2d1","#d6dbda","#dfe4e4","#e9edec","#f1f6f5","#f9fdfd"],"t":["#505554","#505453","#4f5453","#505554","#4f5453","#505553","#4f5453","#4f5453","#4f5453","#505453","#505453","#505553","#505453"],"b":["#f8fdfd","#f8fdfd","#f8fdfd","#f8fdfd","#f8fdfd","#f8fdfd","#f8fdfd","#f8fdfd","#f8fefd","#f8fdfd","#f8fdfd","#f8fdfd","#f9fdfd"]},"about":{"l":["#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff"],"r":["#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff"],"t":["#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff"],"b":["#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff"]},"resona":{"l":["#c9d7e5","#c3d2e1","#b8c8d9","#abbbcc","#9bacbd","#8a9aab","#788797","#657381","#535f6b","#434c57","#343b43","#272d32","#1e2126"],"r":["#2f373e","#292f35","#323a40","#3b444c","#424c56","#47525c","#4a5560","#4d5964","#515d69","#57636f","#5e6a79","#657380","#6c7b8a"],"t":["#c9d7e5","#d2dee9","#dee6ee","#e8eef2","#eef2f5","#f2f4f7","#f3f5f7","#eef1f5","#dee4e9","#bbc4cd","#85919d","#535d67","#2f373e"],"b":["#1e2126","#23292e","#2b3239","#343c44","#3d464e","#434c56","#4d5761","#000307","#010206","#010206","#778593","#93a5b5","#6d7b8b"]},"gripon":{"l":["#222329","#191a23","#282a37","#35394a","#44485e","#575b73","#6e7289","#8c90a1","#aaadb8","#c7c8cf","#d8dade","#d3d5d9","#ccced4"],"r":["#17181c","#0f1014","#15161c","#1b1c25","#20232d","#272936","#313441","#434652","#585962","#6a6c71","#737477","#6c6e6f","#6c6e6f"],"t":["#222329","#262730","#292932","#292b34","#2a2b35","#292a33","#272730","#23242b","#1c1e24","#17181c","#17181c","#17181c","#17181c"],"b":["#ccced4","#3b2b21","#504035","#e1e1e4","#9f9fa0","#dfdfe2","#d7d8dc","#2f221b","#2a1e16","#35241b","#7d6b61","#7e8084","#6c6e6f"]},"lundi":{"l":["#d0ddfe","#d4e0fe","#e1e9fd","#ecf1fe","#f5f7fd","#fafcfe","#fefefe","#fefefe","#fefefe","#fefefe","#fefefe","#fefefe","#ededf1"],"r":["#d0ddfd","#d4e0fe","#e1e8fd","#ecf1fe","#f4f6fd","#fafcfe","#fefefe","#fefefe","#fefefe","#fefefe","#fefefe","#f4f3f6","#e9e8ec"],"t":["#d0ddfd","#d0ddfd","#d0ddfd","#d0ddfd","#d0ddfe","#d0ddfe","#d0ddfe","#d0ddfd","#d0ddfe","#cfdcfd","#d0ddfd","#d0ddfd","#d0ddfd"],"b":["#edecf1","#f0eff4","#f3f3f6","#e7e6ea","#edecf0","#ecebef","#ebeaee","#e8e7eb","#e8e7ec","#e8e7eb","#e9e8ec","#e9e8ec","#e9e8ed"]},"post":{"l":["#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff"],"r":["#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff"],"t":["#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff"],"b":["#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff"]},"zzazan":{"l":["#f8f2ef","#f8f2ef","#f8f2ef","#f8f2ef","#f8f2ef","#7e7c7c","#f8f2ef","#f8f2ef","#f8f2ef","#f8f2ef","#f8f2ef","#f8f2ef","#f9f0ec"],"r":["#f6b1ab","#f6b1ab","#f6b1ab","#f6b1ab","#f6b1ab","#f6b1ab","#f6b1ab","#f6b1ab","#494949","#f6b1ab","#f6b1ab","#f6b1ab","#f6b1ab"],"t":["#f8f2ef","#f8f2ef","#f8f2ef","#959495","#f8e8e2","#f8e2da","#f5d6cc","#f1c9bf","#f3c0b6","#f5b6ae","#f6b2ab","#f6b1ab","#f6b1ab"],"b":["#f9f0ec","#f9e9e3","#f8e2d9","#f5d5cb","#f1c8bd","#f4bdb5","#f6b4ac","#f6b1ab","#f6b1ab","#f6b1ab","#867c7b","#f3afa9","#f6b1ab"]}};
+  function edgeBg(panel, key) {                                             // edge gradients aligned with the page
+    const e = EDGES[key]; if (!e) return;
+    const v = cs => 'linear-gradient(to bottom,' + cs.map((c, i) => `${c} calc((100vh - var(--ch)) / 2 + var(--ch) * ${(i / 12).toFixed(4)})`).join(',') + ')';
+    const h = cs => 'linear-gradient(to right,' + cs.map((c, i) => `${c} calc((100vw - var(--cw)) / 2 + var(--cw) * ${(i / 12).toFixed(4)})`).join(',') + ')';
+    panel.style.setProperty('--bgL', v(e.l)); panel.style.setProperty('--bgR', v(e.r));
+    panel.style.setProperty('--bgT', h(e.t)); panel.style.setProperty('--bgB', h(e.b));
+  }
+  edgeBg(panels[0], 'gallery'); edgeBg(panels[1], 'about');
   addEventListener('wheel', e => {
     if (aboutOpen) return abWheel(e);                                       // while the About detail is open every scroll steps it
   }, { passive: false });
@@ -320,7 +335,7 @@
     card.querySelectorAll('.device').forEach(d => d.classList.toggle('cur', d.dataset.project === key));
     glow(key);                                                              // outline glows first, then the page fades in
     clearTimeout(pending);
-    pending = setTimeout(() => { glow(null); card.classList.add('is-project'); document.body.classList.add('is-project'); }, reduce ? 0 : 380);
+    pending = setTimeout(() => { glow(null); edgeBg(panels[0], key); card.classList.add('is-project'); document.body.classList.add('is-project'); }, reduce ? 0 : 380);
   }
   function openFolio() {
     if (state !== 'project') return;
@@ -334,6 +349,7 @@
     clearTimeout(pending); glow(null);
     card.classList.remove('is-project');
     document.body.classList.remove('is-project', 'is-folio');
+    edgeBg(panels[0], 'gallery');
   }
   card.querySelectorAll('[data-project]').forEach(b => {
     const live = () => state === 'gallery' || (state === 'project' && curKey === b.dataset.project);
