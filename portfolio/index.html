@@ -51,7 +51,7 @@
   .glow.on { opacity: 1; }
   /* on a project page its own products stay live: glow on hover, click to go back */
   .card.is-project .glow { z-index: 4; }
-  .card.is-project .glow.on { opacity: .45; }   /* softer on the darker project pages */
+  .card.is-project .glow.on { opacity: .3; filter: blur(2px); }  /* soft, no hard white band on the darker pages */   /* softer on the darker project pages */
   .card.is-project .device.cur { z-index: 5; }
   .card.is-project .proj { cursor: default; }
 
@@ -59,7 +59,7 @@
   .proj { position: absolute; inset: 0; z-index: 3; opacity: 0; visibility: hidden; cursor: pointer;
     transition: opacity .55s ease, visibility .55s; }
   .proj img { position: absolute; display: block; }
-  .proj img.cover { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .proj .band { position: absolute; left: -1.686%; top: 0; width: 103.22%; height: 6%; background: no-repeat 0 0 / 100% 100%; }  /* top strip: the page's own top row continued upward, no seam */
   .proj img.fit { left: -1.686%; top: 5.765%; width: 103.22%; height: 95.38%; }  /* same scale/offset as the 1440 layout */
   .card.is-project .proj, .card.is-folio .proj { opacity: 1; visibility: visible; }
   .folio { position: fixed; inset: 0; z-index: 20; overflow-y: auto; overscroll-behavior: contain; background: #fff;
@@ -78,7 +78,7 @@
   body.is-folio .folio-close { opacity: 1; pointer-events: auto; transition-delay: .4s; }
     .close { position: absolute; top: 2.2cqh; right: 1.4cqw; z-index: 6; width: 2.4cqw; height: 2.4cqw; min-width: 28px; min-height: 28px;
     border-radius: 50%; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
-  .card.is-project .close, .card.is-folio .close { opacity: 1; pointer-events: auto; }
+  .card.is-project .close, .card.is-folio .close { display: none; }   /* no X on project pages: click the product or press Esc */
   .close::before, .close::after, .folio-close::before, .folio-close::after { content: ''; position: absolute; left: 25%; right: 25%; top: 50%; height: 1.5px; background: #fff; }
   .close::before, .folio-close::before { transform: rotate(45deg); } .close::after, .folio-close::after { transform: rotate(-45deg); }
   /* sits under the card, outside the frame */
@@ -182,7 +182,7 @@
           <button class="hot device" data-project="lundi" style="left:88.324%;top:26.081%;width:8.877%;height:21.175%" aria-label="Lundi 보기"></button>
           <button class="hot device" data-project="lundi" style="left:88.014%;top:49.927%;width:9.083%;height:18.123%" aria-label="Lundi 보기"></button>
           <button class="hot device" data-project="post" style="left:82.543%;top:78.160%;width:17.961%;height:18.600%" aria-label="Post Standard 보기"></button>
-          <div class="proj" id="proj"><img class="cover" alt=""><img class="fit" alt=""></div>
+          <div class="proj" id="proj"><div class="band"></div><img class="fit" alt=""></div>
           <button class="close" id="close" aria-label="기기 화면으로 돌아가기"></button>
         </div>
         <div class="hint" id="hint">SCROLL DOWN</div>  <!-- centred under the card -->
@@ -252,7 +252,7 @@
 
 <script>
 (() => {
-  const V = '?v=1209';
+  const V = '?v=1210';
   // project pages (Figma 488 / 487 / 483 / 478 / 489) and the portfolio pages that follow them
   const PROJECTS = {
     lundi:  { page: 'v2/lundi.webp',  name: 'Lundi',  pages: [] },
@@ -310,7 +310,7 @@
   const glow = key => glows.forEach(g => g.classList.toggle('on', g.dataset.glow === key));
   function openProject(key) {
     const p = PROJECTS[key]; if (!p || state !== 'gallery') return;
-    projEl.querySelectorAll('img').forEach(im => { im.src = p.page + V; }); projEl.querySelector('.fit').alt = p.name;
+    const fit = projEl.querySelector('.fit'); fit.src = p.page + V; fit.alt = p.name; projEl.querySelector('.band').style.backgroundImage = `url(v2/top-${key}.png${V})`;
     folio.innerHTML = `<div class="info"><img src="v2/info-${key}.webp${V}" alt="${p.name} 프로젝트 정보"></div><div class="slides">`
       + (p.pages.length ? p.pages.map((s, n) => `<img src="${s + V}" alt="${p.name} ${n + 1}"${n > 1 ? ' loading="lazy"' : ''}>`).join('')
                         : '<div class="ph"></div><div class="ph"></div>') + '</div>';
