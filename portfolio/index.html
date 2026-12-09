@@ -51,7 +51,7 @@
   .glow.on { opacity: 1; }
   /* on a project page its own products stay live: glow on hover, click to go back */
   .card.is-project .glow { z-index: 4; }
-  .card.is-project .glow.on { opacity: .3; filter: blur(2px); }  /* soft, no hard white band on the darker pages */   /* softer on the darker project pages */
+  .card.is-project .glow { opacity: 0 !important; }   /* the project page uses its own glows (.pglow) */
   .card.is-project .device.cur { z-index: 5; }
   .card.is-project .proj { cursor: default; }
 
@@ -60,7 +60,11 @@
     transition: opacity .55s ease, visibility .55s; }
   .proj img { position: absolute; display: block; }
   .proj .band { position: absolute; left: -1.686%; top: 0; width: 103.22%; height: 6%; background: no-repeat 0 0 / 100% 100%; }  /* top strip: the page's own top row continued upward, no seam */
-  .proj img.fit { left: -1.686%; top: 5.765%; width: 103.22%; height: 95.38%; }  /* same scale/offset as the 1440 layout */
+  /* project page and its glows share one box (the 1870x1080 page placed like the 1440 layout), so they always line up */
+  .proj .projbox { position: absolute; left: -1.686%; top: 5.765%; width: 103.22%; height: 95.38%; }
+  .proj .projbox img.fit { left: 0; top: 0; width: 100%; height: 100%; }
+  .proj .pglow { position: absolute; display: block; pointer-events: none; opacity: 0; transition: opacity .35s ease; filter: blur(2px); }
+  .proj .pglow.on { opacity: .3; }
   .card.is-project .proj, .card.is-folio .proj { opacity: 1; visibility: visible; }
   .folio { position: fixed; inset: 0; z-index: 20; overflow-y: auto; overscroll-behavior: contain; background: #fff;
     transform: translateY(100%); transition: transform .8s cubic-bezier(.65,0,.25,1); scrollbar-width: none; }
@@ -182,7 +186,7 @@
           <button class="hot device" data-project="lundi" style="left:88.324%;top:26.081%;width:8.877%;height:21.175%" aria-label="Lundi 보기"></button>
           <button class="hot device" data-project="lundi" style="left:88.014%;top:49.927%;width:9.083%;height:18.123%" aria-label="Lundi 보기"></button>
           <button class="hot device" data-project="post" style="left:82.543%;top:78.160%;width:17.961%;height:18.600%" aria-label="Post Standard 보기"></button>
-          <div class="proj" id="proj"><div class="band"></div><img class="fit" alt=""></div>
+          <div class="proj" id="proj"><div class="band"></div><div class="projbox"><img class="fit" alt=""><img class="pglow" data-glow="zzazan" src="v2/glow-zzazan.webp?v=1203" alt="" style="left:42.594%;top:80.278%;width:10.294%;height:16.296%"><img class="pglow" data-glow="post" src="v2/glow-post.webp?v=1203" alt="" style="left:83.743%;top:80.093%;width:12.086%;height:16.111%"><img class="pglow" data-glow="lundi" src="v2/glow-lundi.webp?v=1203" alt="" style="left:86.444%;top:25.463%;width:9.198%;height:39.769%"><img class="pglow" data-glow="resona" src="v2/glow-resona.webp?v=1203" alt="" style="left:5.481%;top:50.509%;width:29.225%;height:49.491%"><img class="pglow" data-glow="gripon" src="v2/glow-gripon.webp?v=1203" alt="" style="left:69.679%;top:35.324%;width:15.267%;height:39.769%"></div></div>
           <button class="close" id="close" aria-label="기기 화면으로 돌아가기"></button>
         </div>
         <div class="hint" id="hint">SCROLL DOWN</div>  <!-- centred under the card -->
@@ -307,7 +311,8 @@
   // ---------- device -> project page -> portfolio
   let state = 'gallery', pending = 0, curKey = null;
   const glows = [...card.querySelectorAll('.glow')];
-  const glow = key => glows.forEach(g => g.classList.toggle('on', g.dataset.glow === key));
+  const pglows = [...card.querySelectorAll('.pglow')];
+  const glow = key => { const proj = state === 'project'; glows.forEach(g => g.classList.toggle('on', !proj && g.dataset.glow === key)); pglows.forEach(g => g.classList.toggle('on', proj && g.dataset.glow === key)); };
   function openProject(key) {
     const p = PROJECTS[key]; if (!p || state !== 'gallery') return;
     const fit = projEl.querySelector('.fit'); fit.src = p.page + V; fit.alt = p.name; projEl.querySelector('.band').style.backgroundImage = `url(v2/top-${key}.png${V})`;
