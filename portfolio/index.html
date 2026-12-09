@@ -252,14 +252,14 @@
 
 <script>
 (() => {
-  const V = '?v=1206';
+  const V = '?v=1209';
   // project pages (Figma 488 / 487 / 483 / 478 / 489) and the portfolio pages that follow them
   const PROJECTS = {
     lundi:  { page: 'v2/lundi.webp',  name: 'Lundi',  pages: [] },
     gripon: { page: 'v2/gripon.webp', name: 'Gripon', pages: Array.from({ length: 22 }, (_, i) => `v2/gripon-p${i + 1}.webp`) },
     resona: { page: 'v2/resona.webp', name: 'Resona', pages: [1,2,3,4,5,6,7,8,9].map(n => `v2/resona-p${n}.webp`) },
     zzazan: { page: 'v2/zzazan.webp', name: 'Zza-zan', pages: [] },
-    post:   { page: 'v2/post.webp',   name: 'Post Standard', pages: [] },
+    post:   { page: 'v2/post.webp',   name: 'Post Standard', pages: Array.from({ length: 21 }, (_, i) => `v2/post-p${i + 1}.webp`) },
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const track = document.getElementById('track'), scroller = document.getElementById('scroller');
