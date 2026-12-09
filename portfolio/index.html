@@ -41,6 +41,19 @@
   .panel { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; visibility: hidden;
     transition: opacity .5s ease, visibility .5s; --ch: min(100vh, calc(100vw * 900 / 1440)); }
   .panel.on { opacity: 1; visibility: visible; }
+  .stage { --ch: min(100vh, calc(100vw * 900 / 1440)); }
+  .nav { position: absolute; left: 50%; top: 50%; width: calc(var(--ch) * 1440 / 900); height: var(--ch); transform: translate(-50%, -50%);
+    z-index: 8; pointer-events: none; color: #fff; transition: color .5s ease, opacity .4s ease; }
+  .nav-txt { position: absolute; left: 0; top: 4.889%; width: 100%; height: 4.222%; background: currentColor;
+    -webkit-mask: url(v2/nav.png) 0 0 / 100% 100% no-repeat; mask: url(v2/nav.png) 0 0 / 100% 100% no-repeat; }
+  .nav-ul { position: absolute; top: 9.278%; left: 81.625%; width: 3.701%; height: max(1px, 0.178%); background: currentColor;
+    transition: left .5s cubic-bezier(.65,0,.25,1); }
+  .nav a { position: absolute; pointer-events: auto; }
+  body.page-about .nav { color: #000; }
+  body.page-about .nav-ul { left: 91.396%; }
+  body.is-project .nav, body.is-folio .nav { opacity: 0; pointer-events: none; }
+  body.is-project .nav a { pointer-events: none; }
+
   .card > img.base { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
   /* clickable spots laid over the Figma exports (percent of the frame) */
@@ -169,12 +182,19 @@
   <nav class="indicator" aria-label="페이지 이동"></nav>
   <div class="scroller" id="scroller"></div>
   <div class="stage">
+  <!-- one top bar for both pages: stays put, only its colour changes (white on Works, black on About) -->
+  <nav class="nav" id="nav" aria-label="메뉴">
+    <span class="nav-txt"></span><i class="nav-ul"></i>
+    <a href="#works" data-goto="0" aria-label="Works" style="left:80.903%;top:4.444%;width:5.208%;height:6.222%"></a>
+    <a href="#about" data-goto="1" aria-label="About" style="left:90.833%;top:4.444%;width:4.861%;height:6.222%"></a>
+  </nav>
+
     <div class="track" id="track">
 
       <!-- page 1: devices (Figma Slide 16:9 - 492) -->
       <section class="panel" data-name="Works">
         <div class="card" id="works">
-          <img class="base" src="v2/gallery1440.webp?v=1208" alt="Resona, Zza-zan, Gripon, Lundi, Post Standard 기기 모음">
+          <img class="base" src="v2/gallery1440-bare.webp?v=1216" alt="Resona, Zza-zan, Gripon, Lundi, Post Standard 기기 모음">
           <a class="hot" href="#works" data-goto="0" style="left:80.9%;top:5%;width:4.6%;height:5%" aria-label="Works"></a>
           <a class="hot" href="#about" data-goto="1" style="left:90.9%;top:5%;width:4.3%;height:5%" aria-label="About"></a>
           <img class="glow" data-glow="zzazan" src="v2/glow-zzazan.webp?v=1203" alt="" style="left:42.281%;top:82.336%;width:10.626%;height:15.544%">
@@ -198,7 +218,7 @@
       <!-- page 2: about (Figma Slide 16:9 - 490) -->
       <section class="panel" data-name="About">
         <div class="card about">
-          <img class="base" src="v2/about-index.webp?v=1214" alt="About — 제품의 형태와 디지털 인터페이스, 사용자의 행동이 연결되는 인터랙티브 디자인">
+          <img class="base" src="v2/about-index-bare.webp?v=1216" alt="About — 제품의 형태와 디지털 인터페이스, 사용자의 행동이 연결되는 인터랙티브 디자인">
           <a class="hot" href="#works" data-goto="0" style="left:72.22%;top:4.00%;width:6.25%;height:6.00%" aria-label="Works"></a>
           <a class="hot" href="#about" data-goto="1" style="left:89.44%;top:4.00%;width:5.69%;height:6.00%" aria-label="About"></a>
           <a class="hot" href="#lundi" data-open="lundi" style="left:8.33%;top:39.11%;width:41.67%;height:2.44%" aria-label="Lundi project"></a>
@@ -298,6 +318,7 @@
     page = i; pageSince = performance.now();
     panels.forEach((p, k) => p.classList.toggle('on', k === i));
     dots.forEach((b, k) => b.classList.toggle('on', k === i));
+    document.body.classList.toggle('page-about', i === 1);
   }
   function tick() {}
   addEventListener('wheel', e => {
