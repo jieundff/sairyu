@@ -77,6 +77,9 @@
   .folio .slides { display: flex; flex-direction: column; gap: calc(54 * var(--u)); padding-block: calc(114 * var(--u)); }
   .folio .slides img { display: block; width: 100%; aspect-ratio: 16 / 9; background: #cecece; }
   .folio .slides .ph { height: calc(660 * var(--u)); background: #cecece; }
+  /* projects without portfolio pages yet (Figma 519): same size and spot as the frame */
+  .folio .slides .tbc { height: calc(852 * var(--u)); display: flex; align-items: center; justify-content: center; padding-left: calc(105 * var(--u));
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif; font-weight: 300; font-size: calc(51.7 * var(--u)); letter-spacing: -.02em; color: #000; cursor: default; }
   .folio-close { position: fixed; top: clamp(16px, 3vh, 32px); right: clamp(16px, 2vw, 36px); z-index: 21; width: 44px; height: 44px;
     border-radius: 50%; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
   body.is-folio .folio-close { opacity: 1; pointer-events: auto; transition-delay: .4s; }
@@ -261,7 +264,7 @@
 
 <script>
 (() => {
-  const V = '?v=1212';
+  const V = '?v=1215';
   // project pages (Figma 488 / 487 / 483 / 478 / 489) and the portfolio pages that follow them
   const PROJECTS = {
     lundi:  { page: 'v2/lundi.webp',  name: 'Lundi',  pages: [] },
@@ -323,7 +326,7 @@
     const fit = projEl.querySelector('.fit'); fit.src = p.page + V; fit.alt = p.name; projEl.querySelector('.band').style.backgroundImage = `url(v2/top-${key}.png${V})`;
     folio.innerHTML = `<div class="info"><img src="v2/info-${key}.webp${V}" alt="${p.name} 프로젝트 정보"></div><div class="slides">`
       + (p.pages.length ? p.pages.map((s, n) => `<img src="${s + V}" alt="${p.name} ${n + 1}"${n > 1 ? ' loading="lazy"' : ''}>`).join('')
-                        : '<div class="ph"></div><div class="ph"></div>') + '</div>';
+                        : '<div class="tbc">To be continued</div>') + '</div>';
     folio.scrollTop = 0;
     state = 'project'; curKey = key;
     document.body.classList.toggle('hint-dark', key === 'resona' || key === 'gripon');
