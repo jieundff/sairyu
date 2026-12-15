@@ -52,10 +52,23 @@
   /* Works + project pages (Figma Frame 2, 2199x1080): always the full window height (top and bottom never cut), extra width is cut off at both sides;
      it stops before the menu would be cut (at least 1989 of the 2199 stay visible, menu keeps 20px) */
   .panel { --wh: min(100vh, 100vw * 1080 / 1989); }
-  /* phones/tablets turned sideways: the picture covers the whole screen (edges under the notch included), cut evenly where it overflows */
+  /* phones/tablets turned sideways, in the browser: the whole picture fits in the space the browser bars and the notch leave free (nothing is cut) */
   @media (hover: none) and (pointer: coarse) and (orientation: landscape), (orientation: landscape) and (max-height: 500px) {
-    .panel { --wh: max(100vh, 100vw * 1080 / 2199); grid-template-rows: 100%; }   /* fixed row = the card overflows evenly above and below */
-    @supports (height: 100dvh) { .panel { --wh: max(100dvh, 100vw * 1080 / 2199); } }
+    .panel { grid-template-rows: 100%;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      --wh: min(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom), (100vw - env(safe-area-inset-left) - env(safe-area-inset-right)) * 1080 / 2199); }
+    @supports (height: 100svh) {   /* a bar floating over the top of the page: keep its height free */
+      .panel { padding-top: max(env(safe-area-inset-top), 100lvh - 100svh);
+        --wh: min(100svh - env(safe-area-inset-bottom), (100vw - env(safe-area-inset-left) - env(safe-area-inset-right)) * 1080 / 2199); }
+    }
+  }
+  /* opened from the home screen (no browser bars): the picture covers the whole screen, cut evenly where it overflows */
+  @media (display-mode: standalone) and (orientation: landscape), (display-mode: fullscreen) and (orientation: landscape) {
+    .panel { padding: 0; grid-template-rows: 100%; --wh: max(100vh, 100vw * 1080 / 2199); }
+  }
+  /* phones held upright: a smaller SCROLL DOWN, just below the picture */
+  @media (hover: none) and (pointer: coarse) and (orientation: portrait), (orientation: portrait) and (max-width: 500px) {
+    body .hint { font-size: 9px; top: calc(50% + var(--wh) / 2 + 10px); bottom: auto; }
   }
   #works, .card.about { height: var(--wh); aspect-ratio: 2199 / 1080; }   /* About: Figma Frame 12-16, same size */
   .nav { display: none !important; }                          /* Works and About both have the menu in the picture itself */
