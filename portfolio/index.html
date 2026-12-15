@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jieun Seo Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Noto+Sans+KR:wght@400;500&display=swap">
@@ -45,6 +45,11 @@
   /* Works + project pages (Figma Frame 2, 2199x1080): always the full window height (top and bottom never cut), extra width is cut off at both sides;
      it stops before the menu would be cut (at least 1989 of the 2199 stay visible, menu keeps 20px) */
   .panel { --wh: min(100vh, 100vw * 1080 / 1989); }
+  /* phones/tablets turned sideways: the picture covers the whole screen (edges under the notch included), cut evenly where it overflows */
+  @media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+    .panel { --wh: max(100vh, 100vw * 1080 / 2199); grid-template-rows: 100%; }   /* fixed row = the card overflows evenly above and below */
+    @supports (height: 100dvh) { .panel { --wh: max(100dvh, 100vw * 1080 / 2199); } }
+  }
   #works, .card.about { height: var(--wh); aspect-ratio: 2199 / 1080; }   /* About: Figma Frame 12-16, same size */
   .nav { display: none !important; }                          /* Works and About both have the menu in the picture itself */
   .nav { position: absolute; left: 50%; top: 50%; width: calc(var(--ch) * 1870 / 1080); height: var(--ch); transform: translate(-50%, -50%);
