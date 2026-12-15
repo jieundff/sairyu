@@ -96,6 +96,7 @@
   .folio .slides { display: flex; flex-direction: column; gap: calc(54 * var(--u)); padding-block: calc(114 * var(--u)); }
   .folio .slides img { display: block; width: 100%; aspect-ratio: 16 / 9; background: #cecece; }
   .folio .slides .long img { aspect-ratio: auto; height: auto; background: #fff; }   /* tiles join with no gap */
+  .folio .slides img.tall { aspect-ratio: 1920 / 2234; }
   .folio .slides .ph { height: calc(660 * var(--u)); background: #cecece; }
   /* projects without portfolio pages yet (Figma 519): same size and spot as the frame */
   .folio .slides .tbc { height: calc(852 * var(--u)); display: flex; align-items: center; justify-content: center; padding-left: calc(105 * var(--u));
@@ -297,10 +298,10 @@
   // project pages (Figma 488 / 487 / 483 / 478 / 489) and the portfolio pages that follow them
   const PROJECTS = {
     lundi:  { page: 'v2/lundi.webp',  name: 'Lundi',  pages: [], long: [1,2,3,4,5,6,7].map(n => `v3/lundi-t${n}.webp`) },   // Figma 697: one tall page, cut in 7 tiles (sharp on phones too)
-    gripon: { page: 'v2/gripon.webp', name: 'Gripon', pages: Array.from({ length: 22 }, (_, i) => `v2/gripon-p${i + 1}.webp`) },
-    resona: { page: 'v2/resona.webp', name: 'Resona', pages: [1,2,3,4,5,6,7,8,9].map(n => `v2/resona-p${n}.webp`) },
+    gripon: { page: 'v2/gripon.webp', name: 'Gripon', pages: Array.from({ length: 22 }, (_, i) => `v3/gripon-p${i + 1}.webp`) },  // Figma page 325:6, 2x
+    resona: { page: 'v2/resona.webp', name: 'Resona', pages: [1,2,3,4,5,6,7,8,9].map(n => `v3/resona-p${n}.webp`) },
     zzazan: { page: 'v2/zzazan.webp', name: 'Zza-zan', pages: [], long: [1,2,3,4,5,6,7].map(n => `v3/zzazan-t${n}.webp`) }, // Figma 698: one tall page, cut in 7 tiles
-    post:   { page: 'v2/post.webp',   name: 'Post Standard', pages: Array.from({ length: 21 }, (_, i) => `v2/post-p${i + 1}.webp`) },
+    post:   { page: 'v2/post.webp',   name: 'Post Standard', pages: Array.from({ length: 18 }, (_, i) => `v3/post-p${i + 1}.webp`) },  // p7 is a tall page (1920x2234)
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const track = document.getElementById('track'), scroller = document.getElementById('scroller');
@@ -355,7 +356,7 @@
     const p = PROJECTS[key]; if (!p || state !== 'gallery') return;
     const fit = projEl.querySelector('.fit'); fit.src = p.page + V; fit.alt = p.name;
     folio.innerHTML = `<div class="info"><img src="v2/info-${key}.webp${V}" alt="${p.name} 프로젝트 정보"></div><div class="slides">`
-      + (p.long ? '<div class="long">' + p.long.map((s, n) => `<img src="${s + V}" alt="${p.name} ${n + 1}"${n > 1 ? ' loading="lazy"' : ''}>`).join('') + '</div>' : p.pages.length ? p.pages.map((s, n) => `<img src="${s + V}" alt="${p.name} ${n + 1}"${n > 1 ? ' loading="lazy"' : ''}>`).join('')
+      + (p.long ? '<div class="long">' + p.long.map((s, n) => `<img src="${s + V}" alt="${p.name} ${n + 1}"${n > 1 ? ' loading="lazy"' : ''}>`).join('') + '</div>' : p.pages.length ? p.pages.map((s, n) => `<img src="${s + V}" alt="${p.name} ${n + 1}"${n > 1 ? ' loading="lazy"' : ''}${s.endsWith('post-p7.webp') ? ' class="tall"' : ''}>`).join('')
                         : '<div class="tbc">To be continued</div>') + '</div>';
     folio.scrollTop = 0;
     state = 'project'; curKey = key;
