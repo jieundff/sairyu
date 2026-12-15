@@ -42,9 +42,9 @@
     transition: opacity .5s ease, visibility .5s; --ch: min(100vh, calc(100vw * 1080 / 1870)); }
   .panel.on { opacity: 1; visibility: visible; }
   .stage { --ch: min(100vh, calc(100vw * 1080 / 1870)); }
-  /* Works + project pages (Figma 2053x1080): fill the window, extra width is cut off at both sides;
+  /* Works + project pages (Figma 2053x1080): always the full window height (top and bottom never cut), extra width is cut off at both sides;
      on narrow windows it stops before the menu or the products would be cut (at least 1900 of the 2053 stay visible) */
-  .panel { --wh: min(max(100vh, 100vw * 1080 / 2053), 100vw * 1080 / 1900); }
+  .panel { --wh: min(100vh, 100vw * 1080 / 1900); }
   #works { height: var(--wh); aspect-ratio: 2053 / 1080; }
   body:not(.page-about) .nav { opacity: 0; }                 /* Works has its menu in the picture itself */
   body:not(.page-about) .nav a { pointer-events: none; }
