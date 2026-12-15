@@ -156,6 +156,7 @@
       background: linear-gradient(#7d7f80, #e9eded); color: #fff; font-size: 17px; letter-spacing: -.02em; }
     .rotate svg { width: 56px; height: 56px; animation: rotHint 2.4s ease-in-out infinite; }
   }
+  .rotate.gone { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .5s ease, visibility .5s; }   /* shown for 2s only, or until the phone is turned */
   @keyframes rotHint { 0%, 25% { transform: rotate(0); } 55%, 100% { transform: rotate(-90deg); } }
   /* ---------- About detail (Figma 491): white page, steps through Education -> Skills on each scroll */
   .about-view { position: absolute; inset: 0; z-index: 7; background: #fff; overflow: hidden; cursor: zoom-in; visibility: hidden; }
@@ -205,6 +206,14 @@
 </head>
 <body>
   <div class="rotate" role="alert"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="17" y="6" width="22" height="44" rx="4"/><path d="M25 44h6"/></svg><p>Rotate your phone</p></div>
+  <script>
+    (() => {
+      const rot = document.querySelector('.rotate'), hide = () => rot.classList.add('gone');
+      setTimeout(hide, 2000);
+      matchMedia('(orientation: landscape)').addEventListener('change', e => { if (e.matches) hide(); });
+      addEventListener('orientationchange', hide);
+    })();
+  </script>
   <nav class="indicator" aria-label="페이지 이동"></nav>
   <div class="scroller" id="scroller"></div>
   <div class="stage">
