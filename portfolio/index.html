@@ -124,6 +124,18 @@
   .folio::-webkit-scrollbar { display: none; }
   body.is-folio .folio { transform: none; }
   .folio { --u: calc(100vw / 1870); display: grid; grid-template-columns: calc(663.7 * var(--u)) calc(1144 * var(--u)); align-items: start; }
+  /* phones/tablets sideways in the browser: the portfolio is as wide as the picture, not the whole screen */
+  @media (hover: none) and (pointer: coarse) and (orientation: landscape), (orientation: landscape) and (max-height: 500px) {
+    :root { --fw: min((100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 2199 / 1080, 100vw - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+    @supports (height: 100svh) {
+      :root { --fw: min((100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 2199 / 1080, 100vw - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+    }
+    .folio { --u: calc(var(--fw) / 1870); left: calc((100vw - var(--fw)) / 2); right: auto; width: var(--fw); }
+    body .folio-close { right: calc((100vw - var(--fw)) / 2 + 12px); }
+  }
+  @media (display-mode: standalone) and (orientation: landscape), (display-mode: fullscreen) and (orientation: landscape) {
+    :root { --fw: 100vw; }
+  }
   /* detail page (Figma 500 / 496 / 497 / 498 / 499): info stays on the left, portfolio pages scroll on the right */
   .folio .info { position: sticky; top: 0; }
   .folio .info img { display: block; width: calc(660 * var(--u)); }
