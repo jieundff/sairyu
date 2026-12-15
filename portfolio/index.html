@@ -63,6 +63,18 @@
   .ab-rows img.cur { opacity: 1; }
   .card > img.base { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
+  /* window wider than the page: the background carries on past both sides and the products spread out a touch */
+  .panel { --sx: max(0px, 100vw - var(--ch) * 1870 / 1080); }
+  #works { overflow: visible; background: transparent; --k: .3; }
+  #works.gather { --k: 0; }                                   /* products slide back into place before a project page opens */
+  #works .wext { position: absolute; top: 0; left: -25%; width: 150%; height: 100%; display: block; }
+  #works .wo { position: absolute; display: block; pointer-events: none; }
+  #works .sp { translate: calc((var(--f) - .5) * var(--sx) * var(--k)) 0; transition: translate .5s cubic-bezier(.65,0,.25,1); }
+  #works .glow.sp { transition: opacity .35s ease, translate .5s cubic-bezier(.65,0,.25,1); }
+  .proj .side { top: 0; width: 25%; height: 100%; }
+  .proj .side.l { left: -25%; } .proj .side.r { left: 100%; }
+  .panel[data-name="About"] { background: #fff; }
+
   /* clickable spots laid over the Figma exports (percent of the frame) */
   .hot { position: absolute; display: block; z-index: 2; cursor: pointer; }
   .hot:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
@@ -202,7 +214,7 @@
       <!-- page 1: devices (Figma Slide 16:9 - 492) -->
       <section class="panel" data-name="Works">
         <div class="card" id="works">
-          <img class="base" src="v3/works.webp?v=1301" alt="Resona, Zza-zan, Gripon, Lundi, Post Standard 기기 모음">
+          <img class="wext" src="v3/works-bg.webp?v=1401" alt="Resona, Zza-zan, Gripon, Lundi, Post Standard 기기 모음"><img class="wo" src="v3/wo-r1.webp?v=1401" alt="" style="left:5.027%;top:45.139%;width:13.209%;height:23.704%"><img class="wo" src="v3/wo-r2.webp?v=1401" alt="" style="left:22.166%;top:45.139%;width:12.54%;height:22.13%"><img class="wo" src="v3/wo-r3.webp?v=1401" alt="" style="left:13.797%;top:70.37%;width:11.123%;height:29.63%"><img class="wo" src="v3/wo-zz.webp?v=1401" alt="" style="left:42.54%;top:74.722%;width:10.668%;height:22.037%"><img class="wo" src="v3/wo-g1.webp?v=1401" alt="" style="left:68.717%;top:30.0%;width:10.588%;height:21.25%"><img class="wo" src="v3/wo-g2.webp?v=1401" alt="" style="left:69.439%;top:54.815%;width:15.535%;height:20.231%"><img class="wo" src="v3/wo-l1.webp?v=1401" alt="" style="left:86.23%;top:19.907%;width:9.251%;height:24.583%"><img class="wo" src="v3/wo-l2.webp?v=1401" alt="" style="left:86.283%;top:45.139%;width:9.439%;height:20.231%"><img class="wo" src="v3/wo-ps.webp?v=1401" alt="" style="left:80.561%;top:74.722%;width:16.898%;height:21.667%">
           <a class="hot" href="#works" data-goto="0" style="left:80.2%;top:5%;width:4.6%;height:5.6%" aria-label="Works"></a>
           <a class="hot" href="#about" data-goto="1" style="left:89.8%;top:5%;width:4.3%;height:5.6%" aria-label="About"></a>
           <img class="glow" data-glow="zzazan" src="v2/glow-zzazan.webp?v=1203" alt="" style="left:42.594%;top:80.278%;width:10.294%;height:16.296%">
@@ -217,7 +229,7 @@
           <button class="hot device" data-project="lundi" style="left:87.200%;top:21.299%;width:8.600%;height:22.200%" aria-label="Lundi 보기"></button>
           <button class="hot device" data-project="lundi" style="left:86.900%;top:46.300%;width:8.800%;height:19.000%" aria-label="Lundi 보기"></button>
           <button class="hot device" data-project="post" style="left:81.600%;top:75.899%;width:17.400%;height:19.500%" aria-label="Post Standard 보기"></button>
-          <div class="proj" id="proj"><div class="projbox"><img class="fit" alt=""><img class="pglow" data-glow="zzazan" src="v2/glow-zzazan.webp?v=1203" alt="" style="left:42.594%;top:80.278%;width:10.294%;height:16.296%"><img class="pglow" data-glow="post" src="v2/glow-post.webp?v=1203" alt="" style="left:83.743%;top:80.093%;width:12.086%;height:16.111%"><img class="pglow" data-glow="lundi" src="v2/glow-lundi.webp?v=1203" alt="" style="left:86.444%;top:25.463%;width:9.198%;height:39.769%"><img class="pglow" data-glow="resona" src="v2/glow-resona.webp?v=1203" alt="" style="left:5.481%;top:50.509%;width:29.225%;height:49.491%"><img class="pglow" data-glow="gripon" src="v2/glow-gripon.webp?v=1203" alt="" style="left:69.679%;top:35.324%;width:15.267%;height:39.769%"></div></div>
+          <div class="proj" id="proj"><img class="side l" alt=""><img class="side r" alt=""><div class="projbox"><img class="fit" alt=""><img class="pglow" data-glow="zzazan" src="v2/glow-zzazan.webp?v=1203" alt="" style="left:42.594%;top:80.278%;width:10.294%;height:16.296%"><img class="pglow" data-glow="post" src="v2/glow-post.webp?v=1203" alt="" style="left:83.743%;top:80.093%;width:12.086%;height:16.111%"><img class="pglow" data-glow="lundi" src="v2/glow-lundi.webp?v=1203" alt="" style="left:86.444%;top:25.463%;width:9.198%;height:39.769%"><img class="pglow" data-glow="resona" src="v2/glow-resona.webp?v=1203" alt="" style="left:5.481%;top:50.509%;width:29.225%;height:49.491%"><img class="pglow" data-glow="gripon" src="v2/glow-gripon.webp?v=1203" alt="" style="left:69.679%;top:35.324%;width:15.267%;height:39.769%"></div></div>
           <button class="close" id="close" aria-label="기기 화면으로 돌아가기"></button>
         </div>
         <div class="hint" id="hint">SCROLL DOWN</div>  <!-- centred under the card -->
@@ -349,12 +361,18 @@
 
   // ---------- device -> project page -> portfolio
   let state = 'gallery', pending = 0, curKey = null;
+  card.querySelectorAll('.glow, .device, .wo').forEach(el => {             // each item moves out in proportion to its distance from the centre
+    el.classList.add('sp');
+    el.style.setProperty('--f', ((parseFloat(el.style.left) + parseFloat(el.style.width) / 2) / 100).toFixed(4));
+  });
   const glows = [...card.querySelectorAll('.glow')];
   const pglows = [...card.querySelectorAll('.pglow')];
   const glow = key => { const proj = state === 'project'; glows.forEach(g => g.classList.toggle('on', !proj && g.dataset.glow === key)); pglows.forEach(g => g.classList.toggle('on', proj && g.dataset.glow === key)); };
   function openProject(key) {
     const p = PROJECTS[key]; if (!p || state !== 'gallery') return;
     const fit = projEl.querySelector('.fit'); fit.src = p.page + V; fit.alt = p.name;
+    projEl.querySelector('.side.l').src = `v3/${key}-L.webp?v=1401`; projEl.querySelector('.side.r').src = `v3/${key}-R.webp?v=1401`;
+    card.classList.add('gather');
     folio.innerHTML = `<div class="info"><img src="v2/info-${key}.webp${V}" alt="${p.name} 프로젝트 정보"></div><div class="slides">`
       + (p.long ? '<div class="long">' + p.long.map((s, n) => `<img src="${s + V}" alt="${p.name} ${n + 1}"${n > 1 ? ' loading="lazy"' : ''}>`).join('') + '</div>' : p.pages.length ? p.pages.map((s, n) => `<img src="${s + V}" alt="${p.name} ${n + 1}"${n > 1 ? ' loading="lazy"' : ''}${s.endsWith('post-p7.webp') ? ' class="tall"' : ''}>`).join('')
                         : '<div class="tbc">To be continued</div>') + '</div>';
@@ -376,7 +394,7 @@
     if (state === 'gallery') return;
     state = 'gallery';
     clearTimeout(pending); glow(null);
-    card.classList.remove('is-project');
+    card.classList.remove('is-project', 'gather');
     document.body.classList.remove('is-project', 'is-folio');
   }
   card.querySelectorAll('[data-project]').forEach(b => {
