@@ -79,6 +79,7 @@
   .card.is-project .glow { z-index: 4; }
   .card.is-project .glow { opacity: 0 !important; }   /* the project page uses its own glows (.pglow) */
   .card.is-project .device.cur { z-index: 5; }
+  .card.is-project .device { margin: var(--py, 0) 0 0 var(--px, 0); }   /* products sit slightly elsewhere on the project frames (margin % = card width) */
   .card.is-project .proj { cursor: default; }
 
   /* project page (fades in over the gallery, same spot) and the portfolio that follows it */
@@ -216,14 +217,14 @@
           <img class="glow" data-glow="lundi" src="v2/glow-lundi.webp?v=1203" alt="" style="left:77.467%;top:25.463%;width:7.822%;height:39.769%">
           <img class="glow" data-glow="resona" src="v2/glow-resona.webp?v=1203" alt="" style="left:8.072%;top:51.713%;width:24.853%;height:49.491%">
           <img class="glow" data-glow="gripon" src="v2/glow-gripon.webp?v=1203" alt="" style="left:62.256%;top:35.324%;width:12.983%;height:39.769%">
-          <button class="hot device" data-project="resona" style="left:8.428%;top:47.504%;width:24.661%;height:53.7%" aria-label="Resona 보기"></button>
-          <button class="hot device" data-project="zzazan" style="left:38.625%;top:76.399%;width:9.099%;height:20.4%" aria-label="Zza-zan 보기"></button>
-          <button class="hot device" data-project="gripon" style="left:62.103%;top:31.499%;width:7.739%;height:18.5%" aria-label="Gripon 보기"></button>
-          <button class="hot device" data-project="gripon" style="left:62.103%;top:56.899%;width:12.501%;height:17.1%" aria-label="Gripon 보기"></button>
-          <button class="hot device" data-project="lundi" style="left:78.110%;top:21.299%;width:7.313%;height:22.2%" aria-label="Lundi 보기"></button>
-          <button class="hot device" data-project="lundi" style="left:77.855%;top:46.300%;width:7.484%;height:19.0%" aria-label="Lundi 보기"></button>
-          <button class="hot device" data-project="post" style="left:72.757%;top:75.899%;width:14.797%;height:19.5%" aria-label="Post Standard 보기"></button>
-          <div class="proj" id="proj"><div class="projbox"><img class="fit" alt=""><img class="pglow" data-glow="zzazan" src="v2/glow-zzazan.webp?v=1203" alt="" style="left:38.450%;top:80.278%;width:8.753%;height:16.296%"><img class="pglow" data-glow="post" src="v2/glow-post.webp?v=1203" alt="" style="left:74.579%;top:80.093%;width:10.278%;height:16.111%"><img class="pglow" data-glow="lundi" src="v2/glow-lundi.webp?v=1203" alt="" style="left:77.467%;top:25.463%;width:7.822%;height:39.769%"><img class="pglow" data-glow="resona" src="v2/glow-resona.webp?v=1203" alt="" style="left:8.072%;top:51.713%;width:24.853%;height:49.491%"><img class="pglow" data-glow="gripon" src="v2/glow-gripon.webp?v=1203" alt="" style="left:62.256%;top:35.324%;width:12.983%;height:39.769%"></div></div>
+          <button class="hot device" data-project="resona" style="--px:-0.819%;--py:-1.137%;left:8.428%;top:47.504%;width:24.661%;height:53.7%" aria-label="Resona 보기"></button>
+          <button class="hot device" data-project="zzazan" style="--px:1.137%;--py:-0.341%;left:38.625%;top:76.399%;width:9.099%;height:20.4%" aria-label="Zza-zan 보기"></button>
+          <button class="hot device" data-project="gripon" style="--px:2.865%;--py:-1.683%;left:62.103%;top:31.499%;width:7.739%;height:18.5%" aria-label="Gripon 보기"></button>
+          <button class="hot device" data-project="gripon" style="--px:3.092%;--py:-0.330%;left:62.103%;top:56.899%;width:12.501%;height:17.1%" aria-label="Gripon 보기"></button>
+          <button class="hot device" data-project="lundi" style="--px:6.730%;--py:-0.932%;left:78.110%;top:21.299%;width:7.313%;height:22.2%" aria-label="Lundi 보기"></button>
+          <button class="hot device" data-project="lundi" style="--px:6.730%;--py:0.409%;left:77.855%;top:46.300%;width:7.484%;height:19.0%" aria-label="Lundi 보기"></button>
+          <button class="hot device" data-project="post" style="--px:5.152%;--py:-0.910%;left:72.757%;top:75.899%;width:14.797%;height:19.5%" aria-label="Post Standard 보기"></button>
+          <div class="proj" id="proj"><div class="projbox"><img class="fit" alt=""><img class="pglow" data-glow="zzazan" src="v2/glow-zzazan.webp?v=1203" alt="" style="left:39.587%;top:79.584%;width:8.753%;height:16.296%"><img class="pglow" data-glow="post" src="v2/glow-post.webp?v=1203" alt="" style="left:79.731%;top:78.241%;width:10.278%;height:16.111%"><img class="pglow" data-glow="lundi" src="v2/glow-lundi.webp?v=1203" alt="" style="left:84.197%;top:24.931%;width:7.822%;height:39.769%"><img class="pglow" data-glow="resona" src="v2/glow-resona.webp?v=1203" alt="" style="left:7.253%;top:49.398%;width:24.853%;height:49.491%"><img class="pglow" data-glow="gripon" src="v2/glow-gripon.webp?v=1203" alt="" style="left:65.235%;top:33.275%;width:12.983%;height:39.769%"></div></div>
           <button class="close" id="close" aria-label="기기 화면으로 돌아가기"></button>
         </div>
         <div class="hint" id="hint">SCROLL DOWN</div>  <!-- centred under the card -->
@@ -303,11 +304,11 @@
   const V = '?v=1218';
   // project pages (Figma 488 / 487 / 483 / 478 / 489) and the portfolio pages that follow them
   const PROJECTS = {
-    lundi:  { page: 'v3/lundi-w2.webp',  name: 'Lundi',  pages: [], long: [1,2,3,4,5,6,7].map(n => `v3/lundi-t${n}.webp`) },   // Figma 697: one tall page, cut in 7 tiles (sharp on phones too)
-    gripon: { page: 'v3/gripon-w2.webp', name: 'Gripon', pages: Array.from({ length: 22 }, (_, i) => `v3/gripon-p${i + 1}.webp`) },  // Figma page 325:6, 2x
-    resona: { page: 'v3/resona-w2.webp', name: 'Resona', pages: [1,2,3,4,5,6,7,8,9].map(n => `v3/resona-p${n}.webp`) },
-    zzazan: { page: 'v3/zzazan-w2.webp', name: 'Zza-zan', pages: [], long: [1,2,3,4,5,6,7].map(n => `v3/zzazan-t${n}.webp`) }, // Figma 698: one tall page, cut in 7 tiles
-    post:   { page: 'v3/post-w2.webp',   name: 'Post Standard', pages: Array.from({ length: 18 }, (_, i) => `v3/post-p${i + 1}.webp`) },  // p7 is a tall page (1920x2234)
+    lundi:  { page: 'v3/lundi-w3.webp',  name: 'Lundi',  pages: [], long: [1,2,3,4,5,6,7].map(n => `v3/lundi-t${n}.webp`) },   // Figma 697: one tall page, cut in 7 tiles (sharp on phones too)
+    gripon: { page: 'v3/gripon-w3.webp', name: 'Gripon', pages: Array.from({ length: 22 }, (_, i) => `v3/gripon-p${i + 1}.webp`) },  // Figma page 325:6, 2x
+    resona: { page: 'v3/resona-w3.webp', name: 'Resona', pages: [1,2,3,4,5,6,7,8,9].map(n => `v3/resona-p${n}.webp`) },
+    zzazan: { page: 'v3/zzazan-w3.webp', name: 'Zza-zan', pages: [], long: [1,2,3,4,5,6,7].map(n => `v3/zzazan-t${n}.webp`) }, // Figma 698: one tall page, cut in 7 tiles
+    post:   { page: 'v3/post-w3.webp',   name: 'Post Standard', pages: Array.from({ length: 18 }, (_, i) => `v3/post-p${i + 1}.webp`) },  // p7 is a tall page (1920x2234)
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const track = document.getElementById('track'), scroller = document.getElementById('scroller');
