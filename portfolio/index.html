@@ -46,7 +46,7 @@
      it stops before the menu would be cut (at least 1989 of the 2199 stay visible, menu keeps 20px) */
   .panel { --wh: min(100vh, 100vw * 1080 / 1989); }
   /* phones/tablets turned sideways: the picture covers the whole screen (edges under the notch included), cut evenly where it overflows */
-  @media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  @media (hover: none) and (pointer: coarse) and (orientation: landscape), (orientation: landscape) and (max-height: 500px) {
     .panel { --wh: max(100vh, 100vw * 1080 / 2199); grid-template-rows: 100%; }   /* fixed row = the card overflows evenly above and below */
     @supports (height: 100dvh) { .panel { --wh: max(100dvh, 100vw * 1080 / 2199); } }
   }
